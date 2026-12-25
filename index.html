@@ -2158,6 +2158,7 @@ $('file').addEventListener('change', async e => {
     status('');
     setData(r.players, r.now, r.meta, false);
     setStaff(r.staff);
+    gcEvent('save-loaded', 'Save loaded');
     $('saveInfo').innerHTML += ' · สตาฟ ' + r.staff.length.toLocaleString() + ' คน';
   } catch (err) {
     const m = String(err && err.message), detail = '<div style="color:var(--mute);font-size:12px;margin-top:6px">รายละเอียดสำหรับแจ้งปัญหา: ' + esc((err && err.name) + ': ' + m) + ' · ขนาดไฟล์ ' + (file.size / 1048576).toFixed(1) + ' MB</div>';
@@ -2172,7 +2173,7 @@ $('loadBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key =
 
 // manual
 function manOpen(on){ const m = $('man'); m.hidden = !on; m.classList.toggle('on', on); if (on) { $('manBody').scrollTop = 0; $('manClose').focus(); } else $('manBtn').focus(); }
-$('manBtn').onclick = () => manOpen(true); $('manClose').onclick = () => manOpen(false);
+$('manBtn').onclick = () => { manOpen(true); gcEvent('guide-opened', 'Guide opened'); }; $('manClose').onclick = () => manOpen(false);
 $('man').addEventListener('click', e => { const a = e.target.closest('.mtoc a'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({block: 'start'}); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('man').hidden) manOpen(false); });
 
@@ -2231,7 +2232,9 @@ function setLang(l){
   if (lang === 'en') trTree(document.body); else untrTree(document.body);
   buildStaffSelects(); drawAttrF(); sdrawAttrF();
 }
-$('langBtn').onclick = () => setLang(lang === 'en' ? 'th' : 'en');
+$('langBtn').onclick = () => { setLang(lang === 'en' ? 'th' : 'en'); if (lang === 'en') gcEvent('lang-en', 'Switched to English'); };
+
+function gcEvent(name, title){ try { if (self.goatcounter && self.goatcounter.count) self.goatcounter.count({path: name, title: title, event: true}); } catch (e) {} }
 
 // keep filters across a page update
 function snap(){ try { const h = self.claude && self.claude.hot; if (h && h.snapshot) h.snapshot(() => ({f: st.f, presets: st.presets, attrs: st.attrs, sort: st.sort, fav: st.fav, mode: mode, ss: ss})); } catch (e) {} }
@@ -2253,5 +2256,23 @@ const hot = self.claude && self.claude.hot;
 if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
 })();
 </script>
+<footer id="gcStat" data-notr style="margin:0 16px 28px;color:var(--mute);font-size:12.5px;line-height:1.6;text-align:center"></footer>
+<script>
+(function(){
+  var base='https://mongsmartmong.goatcounter.com', el=document.getElementById('gcStat'), n={v:null,s:null};
+  function draw(){
+    var en=document.documentElement.lang==='en', parts=[];
+    if(n.v!=null) parts.push(en ? n.v+' visits' : 'ผู้เข้าชม '+n.v+' ครั้ง');
+    if(n.s!=null) parts.push(en ? n.s+' saves loaded' : 'โหลดเซฟ '+n.s+' ครั้ง');
+    var note=en ? 'This page counts visits anonymously with GoatCounter, with no cookies. Your save file is never sent anywhere.'
+                : 'หน้านี้นับจำนวนผู้เข้าชมแบบไม่ระบุตัวตนด้วย GoatCounter โดยไม่ใช้คุกกี้ ไฟล์เซฟของคุณไม่ถูกส่งไปที่ใด';
+    el.textContent=(parts.length ? parts.join(' · ')+' · ' : '')+note;
+  }
+  function get(path,key){ try { fetch(base+'/counter/'+encodeURIComponent(path)+'.json').then(function(r){return r.ok?r.json():null}).then(function(j){ if(j&&j.count!=null){ n[key]=j.count; draw(); } }).catch(function(){}); } catch(e){} }
+  draw(); get('TOTAL','v'); get('save-loaded','s');
+  try { new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); } catch(e){}
+})();
+</script>
+<script data-goatcounter="https://mongsmartmong.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
