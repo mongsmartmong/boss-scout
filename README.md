@@ -2,9 +2,9 @@
 
 **[ภาษาไทย](#th)** | **[English](#en)**
 
-เครื่องมือค้นหานักเตะและสตาฟสำหรับเกม **Boss 01/02** ใช้ในเบราว์เซอร์ ไม่ต้องติดตั้ง
+เครื่องมือค้นหานักเตะและสตาฟสำหรับเกม **Boss 01/02** ใช้ในเบราว์เซอร์ ไม่ต้องติดตั้ง มีปุ่มสลับภาษาไทยและอังกฤษ
 
-An unofficial scouting tool for the football manager game **Boss 01/02**. Runs in the browser, nothing to install.
+An unofficial scouting tool for the football manager game **Boss 01/02**. Runs in the browser, nothing to install. Thai and English interface.
 
 ### เปิดใช้งาน / Open the tool
 
@@ -220,7 +220,7 @@ Boss Scout อ่านไฟล์เซฟของเกม Boss 01/02 แล
 
 # English
 
-The interface and the built-in manual are in Thai. This section explains the tool for English readers.
+The tool has a **ไทย / EN** button in the top bar that switches the whole interface and the built-in guide between Thai and English.
 
 ## Contents
 
@@ -252,7 +252,7 @@ Use it to find players who fit a position, young prospects, players whose contra
 
 1. Save your game in Boss 01/02 as usual.
 2. Open https://mongsmartmong.github.io/boss-scout/ in Safari or Chrome.
-3. Tap the red **โหลดไฟล์เซฟ** (Load save file) button and choose the most recent file ending in `.boss0102`.
+3. Tap **EN** in the top bar for English, then tap the red **Load save** button and choose the most recent file ending in `.boss0102`.
 4. Wait for the percentage to reach 100. The top bar then shows the save name, the in-game date and the number of players.
 
 **Where the save file is:** on iPad and iPhone, open the Files app, go to On My iPad (or On My iPhone), then the Boss 01/02 folder, then `saves`. The file `index.json` is not a save.
@@ -291,7 +291,7 @@ A position score is the plain average of the attributes that matter for that pos
 | AMC | Passing, Technique, Creativity, Dribbling, Off the Ball, Finishing, Long Shots, Flair, Pace, Acceleration, Decisions, Consistency |
 | ST | Finishing, Off the Ball, Pace, Acceleration, Dribbling, Technique, Heading, Strength, Anticipation, Decisions, Consistency |
 
-**Use it correctly:** set the **ตำแหน่ง** (Position) filter and the **คะแนนตำแหน่งที่ใช้จัดอันดับ** (Score used for ranking) selector to the same position. To find strikers, set both to ST. If they differ, the score means nothing.
+**Use it correctly:** set the **Position** filter and the **Score used for ranking** selector to the same position. To find strikers, set both to ST. If they differ, the score means nothing.
 
 | Score | Rough level |
 | --- | --- |
@@ -344,15 +344,15 @@ The developer has not published the match formulas. This advice follows the conv
 
 ## Staff tab
 
-Tap **สตาฟ** (Staff) under the top bar and choose a job. The table sorts by the main attribute for that job. Set the contract status to "ว่างงาน" (unemployed) to find staff you can sign immediately.
+Tap **Staff** under the top bar and choose a job. The table sorts by the main attribute for that job. Set the contract status to Unemployed to find staff you can sign immediately.
 
 | Job | Attributes to check |
 | --- | --- |
 | Coach | Coaching Outfield Players, Coaching Technique, Motivating, Discipline |
 | Goalkeeping coach | Coaching Goalkeepers |
-| Scout | Judging Player Ability, Judging Player Potential |
+| Scout | Judging Ability, Judging Potential |
 | Physio | Physiotherapy |
-| Manager and assistant | Tactical Knowledge, Man Management, Motivating |
+| Manager and assistant | Tactics, Man Management, Motivating |
 
 <a name="en-privacy"></a>
 
@@ -409,7 +409,7 @@ Open a new issue in the **Issues** tab of this repository and include:
 
 1. Your device and browser
 2. The game version and database
-3. A screenshot showing the line that begins "รายละเอียดสำหรับแจ้งปัญหา" (details for reporting), if a save would not load
+3. A screenshot showing the "Details for reporting" line, if a save would not load
 
 <a name="en-credit"></a>
 

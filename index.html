@@ -52,6 +52,7 @@ button,input,select{font:inherit;color:inherit}
 <header class="top">
   <h1 class="brand">Boss <span>Scout</span></h1>
   <div class="save" id="saveInfo">ยังไม่ได้โหลดเซฟ กำลังแสดงข้อมูลตัวอย่าง</div>
+  <button class="btn" type="button" id="langBtn" data-notr aria-label="Switch language / เปลี่ยนภาษา">EN</button>
   <button class="btn" type="button" id="manBtn">คู่มือ</button>
   <label class="btn primary" for="file" id="loadBtn" tabindex="0" role="button">โหลดไฟล์เซฟ</label>
   <input type="file" id="file">
@@ -288,7 +289,7 @@ td.cl{max-width:170px;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
 </style>
 <div class="man" id="man" role="dialog" aria-modal="true" aria-label="คู่มือการใช้ Boss Scout" hidden>
   <div class="manh top"><h2>คู่มือการใช้ Boss Scout</h2><button class="btn small" type="button" id="manClose">ปิดคู่มือ</button></div>
-  <div class="manb" id="manBody"><div class="manc"><nav class="mtoc" aria-label="สารบัญ"><a href="#man-0" data-man="0">Boss Scout ทำอะไรได้</a><a href="#man-1" data-man="1">ขั้นที่ 1: โหลดไฟล์เซฟ</a><a href="#man-2" data-man="2">ขั้นที่ 2: รู้จักหน้าจอ</a><a href="#man-3" data-man="3">ขั้นที่ 3: เลือกตำแหน่งให้ตรงกับคะแนนตำแหน่ง</a><a href="#man-4" data-man="4">ขั้นที่ 4: กรองตามค่าพลัง</a><a href="#man-5" data-man="5">คะแนนตำแหน่งคืออะไร</a><a href="#man-6" data-man="6">อ่านหน้านักเตะ</a><a href="#man-7" data-man="7">ค่าพลังที่สำคัญในแต่ละตำแหน่ง</a><a href="#man-8" data-man="8">ค่าซ่อนที่สำคัญ</a><a href="#man-9" data-man="9">บุคลิกและจิตใจที่สำคัญ</a><a href="#man-10" data-man="10">แท็บสตาฟ</a><a href="#man-11" data-man="11">ข้อจำกัดที่ควรรู้</a></nav><p>Boss Scout เป็นเครื่องมือค้นหานักเตะและสตาฟสำหรับเกม Boss 01/02 อ่านไฟล์เซฟของคุณแล้วแสดงทุกคนในเกม พร้อมค่าพลังจริงทั้งหมด รวมถึงค่าที่เกมซ่อนไว้</p>
+  <div class="manb" id="manBody"><div class="manc" id="manTh" data-notr><nav class="mtoc" aria-label="สารบัญ"><a href="#man-0">Boss Scout ทำอะไรได้</a><a href="#man-1">ขั้นที่ 1: โหลดไฟล์เซฟ</a><a href="#man-2">ขั้นที่ 2: รู้จักหน้าจอ</a><a href="#man-3">ขั้นที่ 3: เลือกตำแหน่งให้ตรงกับคะแนนตำแหน่ง</a><a href="#man-4">ขั้นที่ 4: กรองตามค่าพลัง</a><a href="#man-5">คะแนนตำแหน่งคืออะไร</a><a href="#man-6">อ่านหน้านักเตะ</a><a href="#man-7">ค่าพลังที่สำคัญในแต่ละตำแหน่ง</a><a href="#man-8">ค่าซ่อนที่สำคัญ</a><a href="#man-9">บุคลิกและจิตใจที่สำคัญ</a><a href="#man-10">แท็บสตาฟ</a><a href="#man-11">ข้อจำกัดที่ควรรู้</a></nav><p>Boss Scout เป็นเครื่องมือค้นหานักเตะและสตาฟสำหรับเกม Boss 01/02 อ่านไฟล์เซฟของคุณแล้วแสดงทุกคนในเกม พร้อมค่าพลังจริงทั้งหมด รวมถึงค่าที่เกมซ่อนไว้</p>
 <h2 id="man-0">Boss Scout ทำอะไรได้</h2>
 <ul>
 <li>ค้นหานักเตะกว่าหมื่นคนในเซฟ ด้วยตำแหน่ง อายุ มูลค่า ค่าเหนื่อย สัญญา และค่าพลังรายตัว</li>
@@ -922,6 +923,640 @@ td.cl{max-width:170px;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
 <li><strong>ข้อมูลเป็นภาพ ณ วันที่เซฟ</strong> ค่าพลัง มูลค่า และสัญญาเปลี่ยนไปเรื่อย ๆ ตามเวลาในเกม ต้องโหลดเซฟใหม่เพื่อดูค่าล่าสุด</li>
 <li><strong>รายการโปรด</strong> เก็บอยู่ในเครื่องและเบราว์เซอร์ที่ใช้เปิด ไม่ตามไปเครื่องอื่น</li>
 <li><strong>ส่งออก CSV</strong> ได้สูงสุด 2,000 คนต่อครั้ง เปิดต่อได้ใน Excel หรือ Google Sheets</li>
+</ul></div><div class="manc" id="manEn" lang="en" data-notr hidden><nav class="mtoc" aria-label="Contents"><a href="#mane-0">What Boss Scout does</a><a href="#mane-1">Step 1: Load your save</a><a href="#mane-2">Step 2: The screen</a><a href="#mane-3">Step 3: Match the position to the position score</a><a href="#mane-4">Step 4: Filter by attribute</a><a href="#mane-5">What the position score is</a><a href="#mane-6">Reading the player card</a><a href="#mane-7">Key attributes for each position</a><a href="#mane-8">Hidden attributes that matter</a><a href="#mane-9">Personality values that matter</a><a href="#mane-10">The Staff tab</a><a href="#mane-11">Limits you should know about</a></nav><p>Boss Scout is a search tool for players and staff in the game Boss 01/02. It reads your save file and shows everyone in the game with their real attributes, including the ones the game hides.</p>
+<h2 id="mane-0">What Boss Scout does</h2>
+<ul>
+<li>Searches more than ten thousand players by position, age, value, wage, contract and individual attributes</li>
+<li>Shows CA (current ability) and PA (potential ability), which the game does not display</li>
+<li>Ranks players by a position score, so you can find the best fit for the position you need</li>
+<li>Searches staff: managers, coaches, scouts and physios</li>
+<li>Keeps a shortlist and exports search results as a CSV file</li>
+</ul>
+<p>Boss Scout works on iPad, iPhone and computers with nothing to install. Your save file is read on your own device only. It is not sent anywhere, and the tool never changes the save.</p>
+<h2 id="mane-1">Step 1: Load your save</h2>
+<p>When you first open Boss Scout it shows 42 sample players. Load your own save to see every player in your game.</p>
+<ol>
+<li>Save your game in Boss 01/02 as usual</li>
+<li>Open Boss Scout</li>
+<li>Tap the red <strong>Load save</strong> button at the top right, then choose <strong>Choose File</strong></li>
+<li>On an iPad, go to <strong>On My iPad</strong>, open the Boss 01/02 folder, then the <strong>saves</strong> folder</li>
+<li>Pick the file ending in <code>.boss0102</code> with the latest date and time</li>
+<li>Wait for the percentage to reach 100</li>
+</ol>
+<p>The save has loaded when the top bar shows the save name, club, game date and the number of players and staff, for example "Game date 22 Dec 2027 · 15,368 players · 3,903 staff".</p>
+<h3>Picking the right file</h3>
+<ul>
+<li>If there are several files, look at the date and time. The newest file is your latest save</li>
+<li>The file <code>index.json</code> is not a save. Do not choose it</li>
+<li>Each time you play on and save again, load the save again to see current data</li>
+</ul>
+<h3>If an orange box says the file cannot be read</h3>
+<p>Check that you picked a <code>.boss0102</code> file and try again. If it still fails, take a screenshot showing the "Details for reporting" line and send it to whoever shared this tool with you.</p>
+<h2 id="mane-2">Step 2: The screen</h2>
+<p>The screen has four parts, from top to bottom.</p>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Top bar</td>
+<td>Shows which save you are viewing and the game date, with the Guide and Load save buttons</td>
+</tr>
+<tr>
+<td>Players / Staff buttons</td>
+<td>Switch between searching players and searching staff</td>
+</tr>
+<tr>
+<td>Filter box</td>
+<td>Set the conditions for who you want to see</td>
+</tr>
+<tr>
+<td>Results table</td>
+<td>Everyone who matches. Tap a column heading to sort. Tap a name for details</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table shows 100 people at a time. Tap <strong>Show 100 more</strong> at the bottom to continue. Tap the star beside a name to add it to your <strong>Shortlist</strong>.</p>
+<h3>The filters</h3>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Filter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Search player or club</td>
+<td>Part of a name is enough, such as Baleba or Brighton</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>A position the player can really play, such as ST Striker</td>
+</tr>
+<tr>
+<td>Side</td>
+<td>Right, left or centre</td>
+</tr>
+<tr>
+<td>Age</td>
+<td>Minimum and maximum</td>
+</tr>
+<tr>
+<td>Minimum ability (CA/PA)</td>
+<td>Removes anyone below the level you set</td>
+</tr>
+<tr>
+<td>Max value</td>
+<td>In millions of pounds. 10 means no more than £10 million</td>
+</tr>
+<tr>
+<td>Max wage</td>
+<td>In thousands of pounds per week</td>
+</tr>
+<tr>
+<td>Contract</td>
+<td>Ends within 6, 12 or 18 months, or free agent</td>
+</tr>
+<tr>
+<td>Nationality</td>
+<td>Counts both first and second nationality</td>
+</tr>
+<tr>
+<td>Score used for ranking</td>
+<td>Which position formula is used to score players</td>
+</tr>
+<tr>
+<td>Minimum position score</td>
+<td>Removes anyone scoring below it, such as 15.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Shortcut buttons under the filters: <strong>Prospects</strong> (age 21 or under and PA 150 or more), <strong>Contract ends within 1 year</strong>, <strong>Hide my club</strong>. Tap <strong>Clear filters</strong> to start again.</p>
+<h2 id="mane-3">Step 3: Match the position to the position score</h2>
+<p>The <strong>Position</strong> filter and the <strong>Score used for ranking</strong> selector do different jobs. Set both to the same position.</p>
+<ul>
+<li><strong>Position</strong> decides who is included: only players who can play there</li>
+<li><strong>Score used for ranking</strong> says how good each of them is in that position, and sorts from highest to lowest</li>
+</ul>
+<p>Example, finding a striker: set Position to <strong>ST Striker</strong> and the ranking score to <strong>ST Striker</strong>. The table column changes to <strong>ST score</strong>, with the highest scorers at the top.</p>
+<p>If the two do not match, for example Position set to defender but the score set to MC, you get defenders measured with the midfielder formula. Their scores will be low and mean nothing.</p>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Looking for</th>
+<th>Position</th>
+<th>Side</th>
+<th>Ranking score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goalkeeper</td>
+<td>GK Goalkeeper</td>
+<td>Any side</td>
+<td>GK</td>
+</tr>
+<tr>
+<td>Centre-back</td>
+<td>D Defender</td>
+<td>Centre</td>
+<td>CB</td>
+</tr>
+<tr>
+<td>Right-back or left-back</td>
+<td>D Defender or WB Wing-back</td>
+<td>Right or Left</td>
+<td>FB</td>
+</tr>
+<tr>
+<td>Defensive midfielder</td>
+<td>DM Defensive midfielder</td>
+<td>Any side</td>
+<td>DM</td>
+</tr>
+<tr>
+<td>Central midfielder</td>
+<td>M Midfielder</td>
+<td>Centre</td>
+<td>MC</td>
+</tr>
+<tr>
+<td>Attacking midfielder or winger</td>
+<td>AM Attacking midfielder</td>
+<td>Centre, Right or Left</td>
+<td>AMC</td>
+</tr>
+<tr>
+<td>Striker</td>
+<td>ST Striker</td>
+<td>Any side</td>
+<td>ST</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="mane-4">Step 4: Filter by attribute</h2>
+<p>Use <strong>+ Filter by attribute</strong> when you need players who are especially strong in particular attributes.</p>
+<ol>
+<li>Tap <strong>+ Filter by attribute</strong>. A new row appears</li>
+<li>Choose an attribute from the list, such as Pace</li>
+<li>Type the minimum in the <strong>at least</strong> box, such as 16</li>
+<li>Tap the same button again to add another condition. You can set up to 8</li>
+</ol>
+<p>A player must pass every condition to be shown. The list has 42 attributes, followed by a <strong>Personality</strong> group with 8 more values. Tap <strong>Remove</strong> at the end of a row to drop that condition.</p>
+<p>Example, a finisher you can rely on in big games: Position ST, ranking score ST, Finishing at least 17, Big Matches at least 15, Consistency at least 15.</p>
+<p>If you get 0 results, the conditions are too strict. Lower the numbers one condition at a time.</p>
+<h2 id="mane-5">What the position score is</h2>
+<p>A position score is the average of the attributes that matter for that position. One number tells you how well a player suits it.</p>
+<p>Boss Scout calculates this score itself. It is not a value from the game.</p>
+<h3>Why it is out of 20</h3>
+<p>Every attribute in the game runs from 1 to 20. Averaging several of them gives a result between 1 and 20 too. A score of 20 would mean every key attribute for that position is 20.</p>
+<h3>What it is calculated from</h3>
+<p>Each position uses 9 to 12 attributes. They are added up and divided by how many there are. Every attribute has the same weight.</p>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Attributes averaged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GK Goalkeeper</td>
+<td>Handling, Reflexes, Positioning, One on Ones, Agility, Jumping, Decisions, Anticipation, Consistency</td>
+</tr>
+<tr>
+<td>CB Centre-back</td>
+<td>Tackling, Marking, Positioning, Heading, Jumping, Strength, Pace, Anticipation, Decisions, Consistency</td>
+</tr>
+<tr>
+<td>FB Full-back</td>
+<td>Tackling, Marking, Positioning, Pace, Acceleration, Stamina, Crossing, Work Rate, Decisions, Consistency</td>
+</tr>
+<tr>
+<td>DM Defensive midfielder</td>
+<td>Tackling, Positioning, Marking, Strength, Stamina, Work Rate, Passing, Decisions, Anticipation, Teamwork, Consistency</td>
+</tr>
+<tr>
+<td>MC Central midfielder</td>
+<td>Passing, Technique, Creativity, Decisions, Tackling, Stamina, Work Rate, Teamwork, Off the Ball, Pace, Consistency</td>
+</tr>
+<tr>
+<td>AMC Attacking midfielder</td>
+<td>Passing, Technique, Creativity, Dribbling, Off the Ball, Finishing, Long Shots, Flair, Pace, Acceleration, Decisions, Consistency</td>
+</tr>
+<tr>
+<td>ST Striker</td>
+<td>Finishing, Off the Ball, Pace, Acceleration, Dribbling, Technique, Heading, Strength, Anticipation, Decisions, Consistency</td>
+</tr>
+</tbody>
+</table></div>
+<p>Example, Matheus Cunha's ST score: Finishing 17, Off the Ball 15, Pace 16, Acceleration 16, Dribbling 20, Technique 17, Heading 14, Strength 15, Anticipation 13, Decisions 12, Consistency 14. That adds up to 169. Divided by 11 attributes, it gives 15.4.</p>
+<h3>Why it matters</h3>
+<ul>
+<li><strong>Faster than reading attributes one by one.</strong> A player has 42 attributes. The position score turns them into one number you can compare straight away</li>
+<li><strong>More precise than CA alone.</strong> CA tells you how good a player is overall, not where his strengths lie. A player with a high CA may have his points in areas the position does not use</li>
+<li><strong>Shows the best position.</strong> The player card shows all 7 scores, with the highest in a green box. Cunha scores 16.1 at AMC and 15.4 at ST, so he suits playing behind the striker more than leading the line</li>
+</ul>
+<h3>Reading the score</h3>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Rough level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17 or more</td>
+<td>World class</td>
+</tr>
+<tr>
+<td>16 to 17</td>
+<td>Starter for a title contender in a top league (shown on a green background)</td>
+</tr>
+<tr>
+<td>15 to 16</td>
+<td>Good rotation player at a big club, or key player at a mid-table club</td>
+</tr>
+<tr>
+<td>13 to 15</td>
+<td>Backup at a big club, or starter at a small club</td>
+</tr>
+<tr>
+<td>Below 13</td>
+<td>Not suited to this position, or still a youth player</td>
+</tr>
+</tbody>
+</table></div>
+<p>These levels are rough guides from comparing players in the 2026 database. They are not thresholds from the game.</p>
+<h3>Limits of the position score</h3>
+<ul>
+<li>It looks only at attributes, not at form, fitness or morale</li>
+<li>Every attribute has equal weight, while in the game some matter more than others</li>
+<li>It ignores tactics. A team that plays long balls needs a striker who heads well more than the formula allows for</li>
+<li>Use it as a first filter, then open the player's attributes before you decide to buy</li>
+</ul>
+<h2 id="mane-6">Reading the player card</h2>
+<p>Tap a player's name in the table and a details panel slides in from the right. From top to bottom: summary facts, the 7 position scores, 5 groups of attributes, personality, league history.</p>
+<h3>CA and PA</h3>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+<th>Out of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current ability (CA)</td>
+<td>The player's overall ability on the save date</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Potential ability (PA)</td>
+<td>The highest CA this player can reach</td>
+<td>200</td>
+</tr>
+</tbody>
+</table></div>
+<p>The game does not show these two values, but they set how high a player's attributes can go in total.</p>
+<ul>
+<li>CA close to PA means the player has nearly finished developing</li>
+<li>CA well below PA in a young player means there is a lot of growth left. JJ Gabriel is 15 with CA 70 and PA 182</li>
+<li>PA is only a ceiling. Whether a player gets there depends on playing time, training and personality</li>
+</ul>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>CA</th>
+<th>Rough level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>170 or more</td>
+<td>World class</td>
+</tr>
+<tr>
+<td>150 to 170</td>
+<td>Starter at a big club in a top league</td>
+</tr>
+<tr>
+<td>130 to 150</td>
+<td>Starter at a mid-table club, or backup at a big club</td>
+</tr>
+<tr>
+<td>100 to 130</td>
+<td>Lower-division level, or a developing prospect</td>
+</tr>
+<tr>
+<td>Below 100</td>
+<td>Youth player or lower-league level</td>
+</tr>
+</tbody>
+</table></div>
+<p>These levels are rough guides from the 2026 database.</p>
+<h3>Attributes from 1 to 20</h3>
+<p>Every attribute runs from 1 to 20 and higher is better, except the two noted under hidden attributes. Boss Scout uses colour to help you read quickly.</p>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Colour on the player card</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 to 20</td>
+<td>Green</td>
+<td>A strength</td>
+</tr>
+<tr>
+<td>10 to 15</td>
+<td>Black</td>
+<td>Normal, usable</td>
+</tr>
+<tr>
+<td>1 to 9</td>
+<td>Grey</td>
+<td>A weakness</td>
+</tr>
+</tbody>
+</table></div>
+<p>Attribute names in <strong>bold</strong> are the ones used for the position score currently chosen in the ranking selector.</p>
+<p>Every player has low values in areas his position does not use. A striker has 1 for all the goalkeeping attributes. That is normal, not a weakness.</p>
+<h3>The five attribute groups</h3>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>What it measures</th>
+<th>Attributes in the group</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Technique</td>
+<td>Skill on the ball</td>
+<td>Crossing, Dribbling, Finishing, Heading, Long Shots, Marking, Passing, Penalties, Set Pieces, Corners, Tackling, Technique, Throw-ins</td>
+</tr>
+<tr>
+<td>Mental</td>
+<td>Thinking and decisions during a match</td>
+<td>Aggression, Anticipation, Bravery, Creativity, Decisions, Flair, Influence, Off the Ball, Positioning, Teamwork, Work Rate</td>
+</tr>
+<tr>
+<td>Physical</td>
+<td>Speed and strength</td>
+<td>Acceleration, Agility, Balance, Jumping, Natural Fitness, Pace, Stamina, Strength</td>
+</tr>
+<tr>
+<td>Goalkeeping</td>
+<td>Used by goalkeepers only</td>
+<td>Handling, One on Ones, Reflexes</td>
+</tr>
+<tr>
+<td>Hidden</td>
+<td>Values the game does not show</td>
+<td>Consistency, Big Matches, Injury Proneness, Dirtiness, Versatility, Left Foot, Right Foot</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Summary facts at the top</h3>
+<ul>
+<li><strong>Value</strong> is the game's estimate. The price a club will actually accept may differ</li>
+<li><strong>Wage/week</strong> is the wage in the current contract</li>
+<li><strong>Release clause</strong>, if there is a figure, means the club cannot refuse a bid of that amount</li>
+<li><strong>Status</strong> shows whether the player is on loan, transfer listed or injured</li>
+</ul>
+<h2 id="mane-7">Key attributes for each position</h2>
+<p>Each position relies on different attributes. This table shows which to look at first, and why.</p>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Should be high</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goalkeeper</td>
+<td>Handling, Reflexes, Positioning, One on Ones</td>
+<td>These are used directly to save shots. Outfield attributes hardly matter</td>
+</tr>
+<tr>
+<td>Centre-back</td>
+<td>Tackling, Marking, Positioning, Heading, Jumping, Strength</td>
+<td>He has to win challenges and aerial balls. Pace helps him recover when the line is high</td>
+</tr>
+<tr>
+<td>Full-back</td>
+<td>Pace, Acceleration, Stamina, Tackling, Crossing</td>
+<td>He runs the flank all game, defending against wingers and joining attacks</td>
+</tr>
+<tr>
+<td>Defensive midfielder</td>
+<td>Tackling, Positioning, Stamina, Work Rate, Passing</td>
+<td>He breaks up play in front of the defence and plays the first pass</td>
+</tr>
+<tr>
+<td>Central midfielder</td>
+<td>Passing, Technique, Creativity, Decisions, Stamina</td>
+<td>He sets the tempo and links defence to attack</td>
+</tr>
+<tr>
+<td>Attacking midfielder and winger</td>
+<td>Dribbling, Creativity, Flair, Off the Ball, Pace, Acceleration</td>
+<td>He creates chances and beats his marker one on one</td>
+</tr>
+<tr>
+<td>Striker</td>
+<td>Finishing, Off the Ball, Pace, Acceleration, Heading</td>
+<td>He finds space in the box and turns chances into goals</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Attributes that help in every position</h3>
+<ul>
+<li><strong>Decisions</strong> and <strong>Anticipation</strong> help a player choose the right option at the right time</li>
+<li><strong>Pace</strong> and <strong>Acceleration</strong> count for a lot in CM 01/02-style games. Quick players often perform better than their other attributes suggest</li>
+<li><strong>Stamina</strong> and <strong>Natural Fitness</strong> let a player last the full match and recover for the next one</li>
+<li><strong>Work Rate</strong> and <strong>Teamwork</strong> help a player follow the tactics you set</li>
+</ul>
+<p>The developer has not published the match formulas. The conclusions in this section come from the experience of people who play CM 01/02-style games, not from confirmed information about this game.</p>
+<h2 id="mane-8">Hidden attributes that matter</h2>
+<p>Hidden attributes are values the game uses but does not show on the player screen. Two players with the same visible attributes can perform very differently because of them. Boss Scout reads them straight from the save file.</p>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Hidden attribute</th>
+<th>Meaning</th>
+<th>Good value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consistency</td>
+<td>How often he performs to his attributes</td>
+<td>High. Aim for 14 or more</td>
+</tr>
+<tr>
+<td>Big Matches</td>
+<td>Performance in important games, such as derbies and title deciders</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Injury Proneness</td>
+<td>Chance of injury</td>
+<td><strong>Low.</strong> The lower the better</td>
+</tr>
+<tr>
+<td>Dirtiness</td>
+<td>Tendency to foul and collect yellow and red cards</td>
+<td><strong>Low.</strong> The lower the better</td>
+</tr>
+<tr>
+<td>Versatility</td>
+<td>How well he plays in an unfamiliar position</td>
+<td>High, if you plan to move him</td>
+</tr>
+<tr>
+<td>Left Foot and Right Foot</td>
+<td>Ability with each foot. The stronger foot is usually 20</td>
+<td>High on both means two-footed</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Check these before every signing</h3>
+<ul>
+<li><strong>Consistency</strong> matters most. A player with high attributes and low Consistency plays well one week and badly the next. That is why it is part of every position score</li>
+<li><strong>Injury Proneness</strong> above 12 means he is likely to be injured often. Not worth a large fee</li>
+<li><strong>Big Matches</strong> matters for teams chasing a title or playing in Europe</li>
+</ul>
+<p>The player card colours these two the opposite way from other attributes: Injury Proneness and Dirtiness turn green at 7 or below, and orange as a warning at 14 or above.</p>
+<h2 id="mane-9">Personality values that matter</h2>
+<p>The 8 personality values describe a player's character off the pitch. They affect development, contract talks and the mood of the squad more than they affect matches directly. Each runs from 1 to 20.</p>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+<th>When it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Professionalism</td>
+<td>How seriously he takes training and looking after himself</td>
+<td>Buying prospects: a high value helps him develop towards his PA and hold his level for longer as he ages</td>
+</tr>
+<tr>
+<td>Determination</td>
+<td>Refusal to give up, in matches and in improving himself</td>
+<td>Buying prospects, and players who must perform under pressure</td>
+</tr>
+<tr>
+<td>Ambition</td>
+<td>Desire to reach the top</td>
+<td>A high value helps development, but he will want a move to a bigger club and ask for new contracts more often</td>
+</tr>
+<tr>
+<td>Loyalty</td>
+<td>Attachment to his current club</td>
+<td>High in your squad means he is easy to keep. High at another club means he is hard to sign</td>
+</tr>
+<tr>
+<td>Pressure</td>
+<td>Playing normally when the stakes are high</td>
+<td>Title races, relegation fights and penalty takers</td>
+</tr>
+<tr>
+<td>Temperament</td>
+<td>Self-control when provoked</td>
+<td>A low value risks red cards and trouble with team-mates or the manager</td>
+</tr>
+<tr>
+<td>Sportsmanship</td>
+<td>Playing within the rules</td>
+<td>A low value together with high Dirtiness means frequent suspensions</td>
+</tr>
+<tr>
+<td>Adaptability</td>
+<td>Settling in a new country and league</td>
+<td>Signing players from abroad</td>
+</tr>
+</tbody>
+</table></div>
+<h3>How to use personality</h3>
+<ul>
+<li><strong>Buying a prospect:</strong> look at Professionalism and Determination first. A prospect with a high PA but low values here often falls short of his ceiling</li>
+<li><strong>Signing from another club:</strong> if his Loyalty is very high, be ready for him to refuse even when his club accepts your bid</li>
+<li><strong>Buying an expensive key player:</strong> check Pressure together with the hidden Big Matches attribute</li>
+<li><strong>Avoiding trouble:</strong> steer clear of players with both low Temperament and low Professionalism</li>
+</ul>
+<p>The game does not reveal how much each value counts. The table follows the conventions of CM 01/02-style games, and the real effect in Boss 01/02 may differ.</p>
+<h2 id="mane-10">The Staff tab</h2>
+<p>Tap <strong>Staff</strong> under the top bar to search managers, assistant managers, coaches, scouts, physios, directors of football and board members. The filters work the same way as on the Players tab.</p>
+<ol>
+<li>Choose a <strong>Job</strong>, such as Scout. The table sorts by the main attribute for that job</li>
+<li>To find people you can sign straight away, set <strong>Contract status</strong> to Unemployed</li>
+<li>Tap <strong>+ Filter by staff attribute</strong> to set minimum values, such as Judging Potential at least 18</li>
+<li>Tap a name to see all of that person's attributes</li>
+</ol>
+<div class="mtw"><table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Attributes to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coach</td>
+<td>Coaching Outfield Players, Coaching Technique, Motivating, Discipline</td>
+</tr>
+<tr>
+<td>Goalkeeping coach</td>
+<td>Coaching Goalkeepers</td>
+</tr>
+<tr>
+<td>Scout</td>
+<td>Judging Ability, Judging Potential</td>
+</tr>
+<tr>
+<td>Physio</td>
+<td>Physiotherapy</td>
+</tr>
+<tr>
+<td>Assistant manager</td>
+<td>Tactics, Man Management, Motivating, Judging Ability</td>
+</tr>
+<tr>
+<td>Manager</td>
+<td>Tactics, Man Management, Motivating</td>
+</tr>
+</tbody>
+</table></div>
+<p>Staff attributes run from 1 to 20, the same as players. A scout with high judging attributes reports on players more accurately, and a physio with high Physiotherapy helps players recover from injury sooner.</p>
+<p>The attributes in the <strong>Team style</strong> group, such as Attacking, Pressing and Working with Youngsters, describe how that person likes to work. They do not say whether he is good or bad.</p>
+<h2 id="mane-11">Limits you should know about</h2>
+<ul>
+<li><strong>Not an official tool.</strong> Boss Scout is not connected with the developer of Boss 01/02, and it shows values the game hides on purpose. Some player groups treat that as cheating. Check your group's rules before using it in a competition or in a save you share with others</li>
+<li><strong>Game versions tested:</strong> saves from versions 0.1.19 and 0.1.20 with the 2026 database. If a game update changes the save format, saves may not load until the tool is updated</li>
+<li><strong>Other databases</strong> have not been tested. Some nationalities may show as numbers</li>
+<li><strong>Player values:</strong> the 42 attributes were compared with the in-game screens and matched on 3,280 values from 80 players</li>
+<li><strong>Staff values:</strong> the 8 main attributes were checked against data in the save. The other 13 and staff wages have not been compared with the in-game screens</li>
+<li><strong>The data is a snapshot from the save date.</strong> Attributes, values and contracts change as game time passes. Load a new save to see the latest</li>
+<li><strong>The shortlist</strong> is kept in the browser on this device. It does not follow you to another device</li>
+<li><strong>CSV export</strong> handles up to 2,000 people at a time and opens in Excel or Google Sheets</li>
 </ul></div></div>
 </div>
 <!--/MANUAL-->
@@ -1306,7 +1941,7 @@ function tabs(){ $('tabAll').setAttribute('aria-selected', st.fav ? 'false' : 't
 
 // attribute filters
 function drawAttrF(){
-  const opts = B.ATT.slice().sort((a, b) => TH[a].localeCompare(TH[b], 'th')).map(n => '<option value="' + n + '">' + TH[n] + '</option>').join('')
+  const opts = B.ATT.slice().sort((a, b) => L(TH[a]).localeCompare(L(TH[b]), lang)).map(n => '<option value="' + n + '">' + TH[n] + '</option>').join('')
     + '<optgroup label="บุคลิกและจิตใจ">' + PTH.map((t, i) => '<option value="P:' + i + '">' + t + '</option>').join('') + '</optgroup>';
   $('attrF').innerHTML = st.attrs.map((a, i) => '<div class="row"><select id="af-n-' + i + '" data-i="' + i + '" aria-label="ค่าพลัง"><option value="">เลือกค่าพลัง</option>' + opts + '</select><span>อย่างน้อย</span><input id="af-v-' + i + '" data-i="' + i + '" type="number" inputmode="numeric" min="1" max="20" aria-label="ค่าขั้นต่ำ"><button class="btn small" type="button" data-rm="' + i + '" aria-label="ลบเงื่อนไข">ลบ</button></div>').join('');
   st.attrs.forEach((a, i) => { $('af-n-' + i).value = a.n || ''; $('af-v-' + i).value = a.v == null ? '' : a.v; });
@@ -1375,8 +2010,13 @@ let ss = { f:{srank:'ca'}, attrs:[], sort:{k:'score',dir:-1}, fav:false, notmine
 let sfavs = new Set();
 try { const s = JSON.parse(localStorage.getItem(SFKEY) || '[]'); if (Array.isArray(s)) sfavs = new Set(s); } catch (e) {}
 $('sjob').innerHTML = '<option value="">ทุกตำแหน่งงาน</option>' + Object.keys(JOBS).slice(0, 9).map(k => '<option value="' + k + '">' + JOBS[k] + '</option>').join('') + '<option value="player_">ผู้เล่นควบงานสตาฟ</option>';
-const sAttrOpts = B.SATT.slice().sort((a, b) => STH[a].localeCompare(STH[b], 'th')).map(n => '<option value="' + n + '">' + STH[n] + '</option>').join('');
-$('srank').innerHTML = '<option value="ca">CA ความสามารถรวม</option><option value="pa">PA ศักยภาพ</option>' + sAttrOpts;
+let sAttrOpts = '';
+function buildStaffSelects(){
+  sAttrOpts = B.SATT.slice().sort((a, b) => L(STH[a]).localeCompare(L(STH[b]), lang)).map(n => '<option value="' + n + '">' + STH[n] + '</option>').join('');
+  const keep = $('srank').value || 'ca';
+  $('srank').innerHTML = '<option value="ca">CA ความสามารถรวม</option><option value="pa">PA ศักยภาพ</option>' + sAttrOpts;
+  $('srank').value = keep;
+}
 
 function setStaff(list){
   staff = list || [];
@@ -1533,12 +2173,70 @@ $('loadBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key =
 // manual
 function manOpen(on){ const m = $('man'); m.hidden = !on; m.classList.toggle('on', on); if (on) { $('manBody').scrollTop = 0; $('manClose').focus(); } else $('manBtn').focus(); }
 $('manBtn').onclick = () => manOpen(true); $('manClose').onclick = () => manOpen(false);
-$('man').addEventListener('click', e => { const a = e.target.closest('a[data-man]'); if (!a) return; e.preventDefault(); const t = document.getElementById('man-' + a.dataset.man); if (t) t.scrollIntoView({block: 'start'}); });
+$('man').addEventListener('click', e => { const a = e.target.closest('.mtoc a'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({block: 'start'}); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('man').hidden) manOpen(false); });
+
+// ---- language (Thai is the source text; English is applied on top of the rendered page) ----
+const EN = {"ยังไม่มีข้อมูลสตาฟ กด โหลดไฟล์เซฟ ด้านบนก่อน ข้อมูลตัวอย่างมีเฉพาะนักเตะ": "No staff data yet. Tap Load save at the top first. The sample data has players only", "ไม่ใช่ไฟล์เซฟของ Boss 01/02 หรือไฟล์ไม่สมบูรณ์ ให้เลือกไฟล์ที่ลงท้ายด้วย": "is not a Boss 01/02 save, or it is incomplete. Choose a file ending in", "ไฟล์ถูกอ่านในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ใด และหน้านี้ไม่แก้ไขเซฟ": "The file is read on this device only. It is not sent anywhere, and this page never changes the save", "ข้อมูลที่เห็นตอนนี้เป็นตัวอย่าง (ทีม Man Utd วันที่ 11 ก.ค. 2026)": "This is sample data (Man Utd squad on 11 Jul 2026)", "ส่วนที่ใช้คลายไฟล์เซฟไม่ทำงาน ลองปิดแล้วเปิดไฟล์ Boss Scout ใหม่": "The part that unpacks save files did not start. Close Boss Scout and open it again", "ไม่จบ อาจเป็นเพราะหน่วยความจำไม่พอ ลองปิดแอปอื่นแล้วโหลดอีกครั้ง": "could not be read to the end. The device may be short of memory. Close other apps and load it again", "ยังไม่ได้โหลดเซฟ กำลังแสดงข้อมูลตัวอย่าง": "No save loaded. Showing sample data", "แล้วเปิดโฟลเดอร์ของ Boss 01/02 เลือกไฟล์": "then open the Boss 01/02 folder and pick the", "ไม่พบนักเตะตามเงื่อนไขนี้ ลองลดตัวกรองลง": "No players match these filters. Try removing some", "คะแนนตามตำแหน่ง (เฉลี่ยค่าหลัก เต็ม 20)": "Position scores (average of key attributes, out of 20)", "ไม่พบสตาฟตามเงื่อนไขนี้ ลองลดตัวกรองลง": "No staff match these filters. Try removing some", "ดาวรุ่ง (อายุไม่เกิน 21, PA 150+)": "Prospects (age 21 or under, PA 150+)", "ค่าเหนื่อยไม่เกิน (£K/สัปดาห์)": "Max wage (£K/week)", "คัดลอก CSV แล้ว นำไปวางได้เลย": "CSV copied. Paste it where you need it", "คะแนนตำแหน่งที่ใช้จัดอันดับ": "Score used for ranking", "เซฟเกมใน Boss 01/02 ตามปกติ": "Save your game in Boss 01/02 as usual", "ความสามารถ (CA/PA) ขั้นต่ำ": "Minimum ability (CA/PA)", "ค่าจ้างไม่เกิน (£/สัปดาห์)": "Max wage (£/week)", "ผู้เล่นควบผู้ช่วยผู้จัดการ": "Player-assistant manager", "รายละเอียดสำหรับแจ้งปัญหา:": "Details for reporting:", "เช่น Baleba หรือ Brighton": "e.g. Baleba or Brighton", "เช่น Holland หรือ Arsenal": "e.g. Holland or Arsenal", "ค้นหาชื่อนักเตะหรือสโมสร": "Search player or club", "วิธีโหลดเซฟล่าสุดของคุณ:": "How to load your latest save:", "ค้นหาชื่อสตาฟหรือสโมสร": "Search staff or club", "ผู้เล่นควบผู้จัดการทีม": "Player-manager", "การประเมินความสามารถ": "Judging Ability", "การโค้ชผู้รักษาประตู": "Coaching Goalkeepers", "+ กรองตามค่าของสตาฟ": "+ Filter by staff attribute", "คะแนนตำแหน่งขั้นต่ำ": "Minimum position score", "ผู้ช่วยผู้จัดการทีม": "Assistant manager", "ว่างงาน ไม่มีสังกัด": "Unemployed", "แสดงเพิ่มอีก 100 คน": "Show 100 more", "การโค้ชผู้เล่นสนาม": "Coaching Outfield Players", "การให้อิสระผู้เล่น": "Free Roles", "ความฟิตโดยธรรมชาติ": "Natural Fitness", "ค่าที่ใช้จัดอันดับ": "Rank by", "ค่าเหนื่อย/สัปดาห์": "Wage/week", "มูลค่าไม่เกิน (£M)": "Max value (£M)", "การกระตุ้นผู้เล่น": "Motivating", "การประเมินศักยภาพ": "Judging Potential", "ความคิดสร้างสรรค์": "Creativity", "ผู้อำนวยการฟุตบอล": "Director of football", "ผู้เล่นควบงานสตาฟ": "Player with a staff role", "หน้านี้โหลดไม่ครบ": "The page did not load fully", "หมดภายใน 18 เดือน": "Ends within 18 months", "อ่านไฟล์นี้ไม่ได้": "This file cannot be read", "เพิ่มในรายการโปรด": "Add to shortlist", "+ กรองตามค่าพลัง": "+ Filter by attribute", "CA ความสามารถรวม": "CA overall ability", "GK ผู้รักษาประตู": "GK Goalkeeper", "กรรมการผู้จัดการ": "Managing director", "ความเป็นมืออาชีพ": "Professionalism", "ด้านบน แล้วเลือก": "at the top, then choose", "รายละเอียดนักเตะ": "Player details", "สถิติลีกย้อนหลัง": "League history", "หมดภายใน 6 เดือน": "Ends within 6 months", "โหลดเซฟไม่สำเร็จ": "The save could not be loaded", "ความสามารถในงาน": "Job skills", "ค่าจ้าง/สัปดาห์": "Wage/week", "ที่วันที่ล่าสุด": "file with the latest date", "ผู้จัดการทั่วไป": "General manager", "สัญญาหมดใน 1 ปี": "Contract ends within 1 year", "ส่งออกไม่สำเร็จ": "Export failed", "เครื่องอ่านไฟล์": "The file", "การรับแรงกดดัน": "Pressure", "การเล่นเป็นทีม": "Teamwork", "ความทะเยอทะยาน": "Ambition", "บุคลิกและจิตใจ": "Personality", "ผู้เล่นควบโค้ช": "Player-coach", "แนวทางการทำทีม": "Team style", "การดักล้ำหน้า": "Offside Trap", "การยืนตำแหน่ง": "Positioning", "การเล่นบอลตรง": "Directness", "การเล่นเกมรุก": "Attacking", "การโค้ชเทคนิค": "Coaching Technique", "การใช้ดาวรุ่ง": "Working with Youngsters", "ความเป็นผู้นำ": "Influence", "ความแข็งแกร่ง": "Strength", "ซ่อนทีมของฉัน": "Hide my club", "ทุกตำแหน่งงาน": "All jobs", "นักเตะทั้งหมด": "All players", "ประเภทบุคลากร": "Players or staff", "ผู้รักษาประตู": "Goalkeeping", "หมดภายใน 1 ปี": "Ends within 1 year", "CB เซ็นเตอร์": "CB Centre-back", "การคุมอารมณ์": "Temperament", "การเลี้ยงบอล": "Dribbling", "การเล่นสกปรก": "Dirtiness", "ขึ้นบัญชีขาย": "Transfer listed", "ความคล่องตัว": "Agility", "ความมุ่งมั่น": "Determination", "ความสม่ำเสมอ": "Consistency", "ความหลากหลาย": "Versatility", "ดวลตัวต่อตัว": "One on Ones", "น้ำใจนักกีฬา": "Sportsmanship", "ผู้จัดการทีม": "Manager", "ระเบียบวินัย": "Discipline", "รายการโปรด (": "Shortlist (", "เลือกค่าพลัง": "Choose attribute", "CA ปัจจุบัน": "Current ability (CA)", "กายภาพบำบัด": "Physiotherapy", "การตัดสินใจ": "Decisions", "การบริหารคน": "Man Management", "การประกบตัว": "Marking", "การเข้าสกัด": "Tackling", "การเพรสซิ่ง": "Pressing", "ค่าฉีกสัญญา": "Release clause", "จิตใจในสนาม": "Mental", "ตัวกรองสตาฟ": "Staff filters", "บาดเจ็บง่าย": "Injury Proneness", "ประธานสโมสร": "Chairman", "ล้างตัวกรอง": "Clear filters", "สตาฟทั้งหมด": "All staff", "โหลดไฟล์เซฟ": "Load save", "ไม่มีสังกัด": "Free agent", "AM กลางรุก": "AM Attacking midfielder", "AMC ตัวรุก": "AMC Attacking midfielder", "DM กลางรับ": "DM Defensive midfielder", "MC กองกลาง": "MC Central midfielder", "PA ขั้นต่ำ": "Minimum PA", "PA ศักยภาพ": "Potential ability (PA)", "ST กองหน้า": "ST Striker", "WB วิงแบ็ก": "WB Wing-back", "การจบสกอร์": "Finishing", "การจ่ายบอล": "Passing", "การทุ่มบอล": "Throw-ins", "การปรับตัว": "Adaptability", "การอ่านเกม": "Anticipation", "การเปิดบอล": "Crossing", "การแทรกแซง": "Interference", "ค่าของสตาฟ": "Staff attribute", "ค่าขั้นต่ำ": "Minimum value", "ค่าเหนื่อย": "Wage", "งานทีมชาติ": "National team job", "ตำแหน่งงาน": "Job", "ทุกตำแหน่ง": "All positions", "ทุกสัญชาติ": "All nationalities", "บันทึกแล้ว": "Saved", "ฝ่ายบริหาร": "Boardroom", "รายการโปรด": "Shortlist", "ลบเงื่อนไข": "Remove condition", "ลูกตั้งเตะ": "Set Pieces", "สถานะสัญญา": "Contract status", "ส่งออก CSV": "Export CSV", "อายุสูงสุด": "Maximum age", "D กองหลัง": "D Defender", "M กองกลาง": "M Midfielder", "การกระโดด": "Jumping", "การทรงตัว": "Balance", "การยิงไกล": "Long Shots", "การรับบอล": "Handling", "การหาช่อง": "Off the Ball", "ความดุดัน": "Aggression", "ความภักดี": "Loyalty", "ชื่อเสียง": "Reputation", "นักกายภาพ": "Physio", "ปฏิกิริยา": "Reflexes", "ยิงจุดโทษ": "Penalties", "อย่างน้อย": "at least", "อัตราเร่ง": "Acceleration", "เช่น 15.5": "e.g. 15.5", "เช่น 3000": "e.g. 3000", "เลือกไฟล์": "Choose File", "แมตช์ใหญ่": "Big Matches", "การโหม่ง": "Heading", "ความกล้า": "Bravery", "ความขยัน": "Work Rate", "ความอดทน": "Patience", "ความเร็ว": "Pace", "ทรัพยากร": "Resources", "หมดสัญญา": "Contract ends", "เท้าซ้าย": "Left Foot", "เลือกค่า": "Choose attribute", "FB แบ็ก": "FB Full-back", "ความอึด": "Stamina", "ค่าจ้าง": "Wage", "ค่าซ่อน": "Hidden", "ค่าพลัง": "Attribute", "ตัวกรอง": "Filters", "ตำแหน่ง": "Position", "ทั้งหมด": "All", "ทีมชาติ": "National team", "ทุกฝั่ง": "Any side", "บาดเจ็บ": "Injured", "ร่างกาย": "Physical", "ว่างงาน": "Unemployed", "สัญชาติ": "Nationality", "เช่น 10": "e.g. 10", "เช่น 50": "e.g. 50", "เท้าขวา": "Right Foot", "แท็กติก": "Tactics", "คู่มือ": "Guide", "ต่ำสุด": "Min", "ธุรกิจ": "Business", "นักเตะ": "Players", "มูลค่า": "Value", "ยืมตัว": "On loan", "ฤดูกาล": "Season", "สูงสุด": "Max", "เตะมุม": "Corners", "เทคนิค": "Technique", "แมวมอง": "Scout", "คะแนน": "Score", "ประตู": "Goals", "สถานะ": "Status", "สัญญา": "Contract", "สโมสร": "Club", "ไม่มี": "None", "กลาง": "Centre", "ชื่อ": "Name", "ซ้าย": "Left", "ปกติ": "Normal", "ฝั่ง": "Side", "ลีลา": "Flair", "สตาฟ": "Staff", "อายุ": "Age", "เข้า": "Go to", "เจ็บ": "Inj", "โค้ช": "Coach", "ไฟล์": "The file", "ขวา": "Right", "ค่า": "Value", "นัด": "Apps", "ปิด": "Close", "กด": "Tap", "ลบ": "Remove", "คู่มือการใช้ Boss Scout": "Boss Scout guide", "ปิดคู่มือ": "Close guide", "สารบัญ": "Contents"};
+const EN_KEYS = Object.keys(EN).sort((a, b) => b.length - a.length);
+const MON_EN = {'ม.ค.':'Jan','ก.พ.':'Feb','มี.ค.':'Mar','เม.ย.':'Apr','พ.ค.':'May','มิ.ย.':'Jun','ก.ค.':'Jul','ส.ค.':'Aug','ก.ย.':'Sep','ต.ค.':'Oct','พ.ย.':'Nov','ธ.ค.':'Dec'};
+const THAI = /[\u0E00-\u0E7F]/;
+const PATS = [
+  [/(ม\.ค\.|ก\.พ\.|มี\.ค\.|เม\.ย\.|พ\.ค\.|มิ\.ย\.|ก\.ค\.|ส\.ค\.|ก\.ย\.|ต\.ค\.|พ\.ย\.|ธ\.ค\.)/g, m => MON_EN[m]],
+  [/พบ ([\d,]+) คน/g, '$1 found'], [/\(แสดง ([\d,]+) คนแรก\)/g, '(showing first $1)'], [/· ข้อมูลตัวอย่าง/g, '· sample data'],
+  [/· วันที่ในเกม /g, '· Game date '], [/· นักเตะ ([\d,]+) คน/g, '· $1 players'], [/· สตาฟ ([\d,]+) คน/g, '· $1 staff'],
+  [/อายุ (\d+)/g, 'Age $1'], [/([\d,]+) นัด \/ ([\d,]+) ประตู/g, '$1 caps / $2 goals'], [/กำลังอ่าน /g, 'Reading '],
+  [/คะแนน (GK|CB|FB|DM|MC|AMC|ST)\b/g, '$1 score'], [/\(ยืม\)/g, '(loan)'], [/· ขนาดไฟล์/g, '· file size']
+];
+let lang = 'th';
+const L = s => lang === 'en' && EN[s] != null ? EN[s] : s;
+function trText(s){
+  const m = s.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  if (EN[m[2]] != null) return m[1] + EN[m[2]] + m[3];
+  let o = s;
+  for (const p of PATS) o = o.replace(p[0], p[1]);
+  if (!THAI.test(o)) return o;
+  for (const k of EN_KEYS) { if (k.length < 4) break; if (o.indexOf(k) >= 0) o = o.split(k).join(EN[k]); }
+  return o;
+}
+const ORIG = new WeakMap(), ATTRS = ['placeholder', 'aria-label', 'title'];
+const skip = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest('[data-notr],script,style'); };
+function trNode(n){ const v = n.nodeValue; if (!THAI.test(v) || skip(n)) return; const t = trText(v); if (t !== v) { ORIG.set(n, v); n.nodeValue = t; } }
+function trAttrs(el){ if (skip(el)) return; for (const a of ATTRS) { const v = el.getAttribute(a); if (v && THAI.test(v)) { const t = trText(v); if (t !== v) { el.setAttribute('data-th-' + a, v); el.setAttribute(a, t); } } } }
+function trTree(root){
+  if (root.nodeType === 3) { trNode(root); return; }
+  if (root.nodeType !== 1) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const list = [];
+  while ((n = w.nextNode())) list.push(n);
+  list.forEach(trNode);
+  if (root.matches && root.matches('[placeholder],[aria-label],[title]')) trAttrs(root);
+  root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(trAttrs);
+}
+function untrTree(root){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) if (ORIG.has(n)) { n.nodeValue = ORIG.get(n); ORIG.delete(n); }
+  for (const a of ATTRS) root.querySelectorAll('[data-th-' + a + ']').forEach(el => { el.setAttribute(a, el.getAttribute('data-th-' + a)); el.removeAttribute('data-th-' + a); });
+}
+new MutationObserver(muts => {
+  if (lang !== 'en') return;
+  for (const m of muts) { if (m.type === 'characterData') trNode(m.target); else m.addedNodes.forEach(trTree); }
+}).observe(document.body, {subtree: true, childList: true, characterData: true});
+const LKEY = 'boss-scout.lang';
+function setLang(l){
+  lang = l === 'en' ? 'en' : 'th';
+  try { localStorage.setItem(LKEY, lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  $('langBtn').textContent = lang === 'en' ? 'ไทย' : 'EN';
+  $('manTh').hidden = lang === 'en'; $('manEn').hidden = lang !== 'en';
+  if (lang === 'en') trTree(document.body); else untrTree(document.body);
+  buildStaffSelects(); drawAttrF(); sdrawAttrF();
+}
+$('langBtn').onclick = () => setLang(lang === 'en' ? 'th' : 'en');
 
 // keep filters across a page update
 function snap(){ try { const h = self.claude && self.claude.hot; if (h && h.snapshot) h.snapshot(() => ({f: st.f, presets: st.presets, attrs: st.attrs, sort: st.sort, fav: st.fav, mode: mode, ss: ss})); } catch (e) {} }
 function start(d){
+  buildStaffSelects();
   if (d && d.f) { st.f = d.f; st.presets = d.presets || {}; st.attrs = d.attrs || []; st.sort = d.sort || st.sort; st.fav = !!d.fav; }
   if (d && d.ss && d.ss.f) ss = d.ss;
   for (const id of SFIELDS) if (ss.f[id] != null) $(id).value = ss.f[id];
@@ -1548,6 +2246,8 @@ function start(d){
   setData(s.players, s.now, {title: {club: ''}}, true);
   setStaff([]);
   if (d && d.mode === 'S') setMode('S');
+  let saved = 'th'; try { saved = localStorage.getItem(LKEY) || 'th'; } catch (e) {}
+  if (saved === 'en') setLang('en');
 }
 const hot = self.claude && self.claude.hot;
 if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
