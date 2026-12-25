@@ -74,12 +74,42 @@ button,input,select{font:inherit;color:inherit}
   <ol>
     <li>เซฟเกมใน Boss 01/02 ตามปกติ</li>
     <li>กด <b>โหลดไฟล์เซฟ</b> ด้านบน แล้วเลือก <b>เลือกไฟล์</b></li>
-    <li>เข้า <b>On My iPad</b> แล้วเปิดโฟลเดอร์ของ Boss 01/02 เลือกไฟล์ <code>.boss0102</code> ที่วันที่ล่าสุด</li>
+    <li id="where"></li>
   </ol>
   ไฟล์ถูกอ่านในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ใด และหน้านี้ไม่แก้ไขเซฟ
 </section>
+<section class="note err" id="inapp" hidden><h2>เปิดในเบราว์เซอร์หลักจะใช้ได้ดีกว่า</h2>คุณกำลังเปิดหน้านี้ในเบราว์เซอร์ของแอป เช่น Facebook หรือ LINE ซึ่งอาจเลือกไฟล์เซฟไม่ได้ ถ้าโหลดเซฟไม่ได้ ให้กดปุ่มเมนู (⋯ หรือ ⋮) แล้วเลือกเปิดใน Safari หรือ Chrome</section>
 <section class="note" id="status" hidden></section>
 
+<style id="mobcss">
+.brk{display:none}
+.msort{display:none}
+@media (max-width:700px){
+  .wrap{overflow:visible;margin:0 10px 20px}
+  .wrap table:not(.hist){min-width:0;display:block}
+  .wrap thead{display:none}
+  .wrap tbody{display:block}
+  .wrap tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;padding:10px 12px 10px 6px;border-bottom:1px solid var(--line)}
+  .wrap tbody td{border:0;padding:0;white-space:normal;max-width:none;text-align:left;font-size:13px;color:var(--mute)}
+  .wrap td.c-star{order:1;width:30px;align-self:center}
+  .wrap td.c-name{order:2;flex:1 1 0;min-width:0;font-size:15.5px;color:var(--ink);overflow:visible}
+  .wrap td.c-sc{order:3;margin-left:auto;font-size:15px;color:var(--ink)}
+  .wrap td.b1{order:4} .wrap td.b2{order:9}
+  .wrap td.brk{display:block;flex:0 0 100%;height:0}
+  .wrap td.c-pos{order:5;margin-left:40px;color:var(--ink);font-weight:600}
+  .wrap td.c-age{order:6} .wrap td.c-club{order:7} .wrap td.c-nat{order:8}
+  .wrap td.c-ca{order:10;margin-left:40px;color:var(--ink)} .wrap td.c-pa{order:11;color:var(--ink)}
+  .wrap td.c-val{order:12} .wrap td.c-wage{order:13} .wrap td.c-end{order:14}
+  .wrap td.c-ca::before{content:"CA "} .wrap td.c-pa::before{content:"PA "}
+  .wrap td.c-age::before{content:"อายุ "} :root[lang="en"] .wrap td.c-age::before{content:"Age "}
+  .wrap td.c-wage::after{content:"/สัปดาห์"} :root[lang="en"] .wrap td.c-wage::after{content:"/wk"}
+  .wrap td.c-end::before{content:"สัญญาถึง "} :root[lang="en"] .wrap td.c-end::before{content:"until "}
+  .bar{margin:10px 10px 8px}
+  .filters,.note,.mode{margin-left:10px;margin-right:10px}
+  .msort{display:flex;align-items:center;gap:8px;margin:0 10px 8px;font-size:13px;color:var(--mute)}
+  .msort select{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 8px;min-height:36px;color:var(--ink);flex:1 1 auto;min-width:0}
+}
+</style>
 <style>
 [hidden]{display:none!important}
 .mode{display:flex;margin:12px 16px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;width:max-content;max-width:calc(100% - 32px)}
@@ -118,6 +148,7 @@ button,input,select{font:inherit;color:inherit}
   <div class="count" id="scount"></div>
   <button class="btn small" type="button" id="sexport">ส่งออก CSV</button>
 </div>
+<div class="msort"><label for="msortS">เรียงตาม</label><select id="msortS"><option value="score:-1">ค่าที่ใช้จัดอันดับ มากไปน้อย</option><option value="ca:-1">CA มากไปน้อย</option><option value="pa:-1">PA มากไปน้อย</option><option value="age:1">อายุ น้อยไปมาก</option><option value="wage:1">ค่าจ้าง น้อยไปมาก</option><option value="end:1">สัญญาหมดเร็วสุดก่อน</option><option value="name:1">ชื่อ ก-ฮ</option></select></div>
 <div class="wrap">
   <table>
     <thead id="shead"><tr>
@@ -213,6 +244,7 @@ td.cl{max-width:170px;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
   <div class="count" id="count"></div>
   <button class="btn small" type="button" id="export">ส่งออก CSV</button>
 </div>
+<div class="msort"><label for="msortP">เรียงตาม</label><select id="msortP"><option value="score:-1">คะแนนตำแหน่ง มากไปน้อย</option><option value="ca:-1">CA มากไปน้อย</option><option value="pa:-1">PA มากไปน้อย</option><option value="age:1">อายุ น้อยไปมาก</option><option value="value:-1">มูลค่า มากไปน้อย</option><option value="value:1">มูลค่า น้อยไปมาก</option><option value="wage:1">ค่าเหนื่อย น้อยไปมาก</option><option value="end:1">สัญญาหมดเร็วสุดก่อน</option><option value="name:1">ชื่อ ก-ฮ</option></select></div>
 <div class="wrap">
   <table>
     <thead><tr>
@@ -305,7 +337,7 @@ td.cl{max-width:170px;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
 <li>เซฟเกมใน Boss 01/02 ตามปกติ</li>
 <li>เปิดหน้า Boss Scout ในเบราว์เซอร์</li>
 <li>กดปุ่มสีแดง <strong>โหลดไฟล์เซฟ</strong> มุมขวาบน แล้วเลือก <strong>เลือกไฟล์</strong></li>
-<li>บน iPad เข้า <strong>On My iPad</strong> เปิดโฟลเดอร์ของ Boss 01/02 แล้วเข้าโฟลเดอร์ <strong>saves</strong></li>
+<li>หาไฟล์เซฟ: บน iPad หรือ iPhone เข้า <strong>On My iPad</strong> หรือ <strong>On My iPhone</strong> เปิดโฟลเดอร์ของ Boss 01/02 แล้วเข้าโฟลเดอร์ <strong>saves</strong> ส่วนบน Android ให้เปิดแอปจัดการไฟล์แล้วหาโฟลเดอร์ของ Boss 01/02 หรือค้นหาคำว่า boss0102</li>
 <li>เลือกไฟล์ที่ลงท้ายด้วย <code>.boss0102</code> ที่มีวันและเวลาล่าสุด</li>
 <li>รอให้ตัวเลขเปอร์เซ็นต์ขึ้นถึง 100</li>
 </ol>
@@ -939,7 +971,7 @@ td.cl{max-width:170px;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
 <li>Save your game in Boss 01/02 as usual</li>
 <li>Open Boss Scout</li>
 <li>Tap the red <strong>Load save</strong> button at the top right, then choose <strong>Choose File</strong></li>
-<li>On an iPad, go to <strong>On My iPad</strong>, open the Boss 01/02 folder, then the <strong>saves</strong> folder</li>
+<li>Find the save: on an iPad or iPhone, go to <strong>On My iPad</strong> or <strong>On My iPhone</strong>, open the Boss 01/02 folder, then the <strong>saves</strong> folder. On Android, open your file manager and find the Boss 01/02 folder, or search for boss0102</li>
 <li>Pick the file ending in <code>.boss0102</code> with the latest date and time</li>
 <li>Wait for the percentage to reach 100</li>
 </ol>
@@ -1916,17 +1948,17 @@ function apply(){
     if (typeof x === 'string') return dir * x.localeCompare(y) || b.ca - a.ca;
     return dir * (x - y) || b.ca - a.ca;
   });
-  view = out; shown = 100; draw(); snap();
+  view = out; shown = 100; draw(); msortSync(); snap();
 }
 
 function rowHTML(p){
   const tags = (p.loan ? '<span class="tag">ยืมตัว</span>' : '') + (p.listed ? '<span class="tag w">ขึ้นบัญชีขาย</span>' : '') + (p.inj ? '<span class="tag w">เจ็บ</span>' : '');
-  return '<tr data-id="' + p.id + '"><td><button class="star" type="button" aria-pressed="' + (favs.has(p.id) ? 'true' : 'false') + '" aria-label="รายการโปรด">★</button></td>' +
-    '<td class="nm">' + esc(p.name) + tags + '</td><td class="r num">' + (p.age == null ? '-' : p.age) + '</td><td>' + esc(p.ps) + '</td>' +
-    '<td class="cl">' + (p.clubId == null ? 'ไม่มีสังกัด' : esc(p.club)) + '</td><td>' + esc(p.natName) + '</td>' +
-    '<td class="r num">' + p.ca + '</td><td class="r num">' + p.pa + '</td>' +
-    '<td class="r num"><span class="sc' + (p.score >= 16 ? ' hi' : '') + '">' + p.score.toFixed(1) + '</span></td>' +
-    '<td class="r num">' + money(p.value) + '</td><td class="r num">' + money(p.wage) + '</td><td class="r num">' + (p.clubId == null ? '-' : shortDate(p.end)) + '</td></tr>';
+  return '<tr data-id="' + p.id + '"><td class="c-star"><button class="star" type="button" aria-pressed="' + (favs.has(p.id) ? 'true' : 'false') + '" aria-label="รายการโปรด">★</button></td>' +
+    '<td class="nm c-name">' + esc(p.name) + tags + '</td><td class="r num c-age">' + (p.age == null ? '-' : p.age) + '</td><td class="c-pos">' + esc(p.ps) + '</td>' +
+    '<td class="cl c-club">' + (p.clubId == null ? 'ไม่มีสังกัด' : esc(p.club)) + '</td><td class="c-nat">' + esc(p.natName) + '</td>' +
+    '<td class="r num c-ca">' + p.ca + '</td><td class="r num c-pa">' + p.pa + '</td>' +
+    '<td class="r num c-sc"><span class="sc' + (p.score >= 16 ? ' hi' : '') + '">' + p.score.toFixed(1) + '</span></td>' +
+    '<td class="r num c-val">' + money(p.value) + '</td><td class="r num c-wage">' + money(p.wage) + '</td><td class="r num c-end">' + (p.clubId == null ? '-' : shortDate(p.end)) + '</td><td class="brk b1"></td><td class="brk b2"></td></tr>';
 }
 function draw(){
   $('thScore').textContent = 'คะแนน ' + (st.f.rank || 'MC');
@@ -2056,16 +2088,16 @@ function sapply(){
   out.sort((a, b) => { let x = a[k], y = b[k];
     if (x == null) x = typeof y === 'string' ? '' : -Infinity; if (y == null) y = typeof x === 'string' ? '' : -Infinity;
     if (typeof x === 'string') return dir * x.localeCompare(y) || b.ca - a.ca; return dir * (x - y) || b.ca - a.ca; });
-  sview = out; sshown = 100; sdraw(); snap();
+  sview = out; sshown = 100; sdraw(); msortSync(); snap();
 }
 function sclub(p){ return p.clubId != null ? esc(p.club) : p.natJob ? 'ทีมชาติ' : 'ว่างงาน'; }
 function sdraw(){
   const rank = ss.f.srank || 'ca', big = rank === 'ca' || rank === 'pa';
   $('sthScore').textContent = big ? rank.toUpperCase() : STH[rank];
-  $('srows').innerHTML = sview.slice(0, sshown).map(p => '<tr data-id="' + p.id + '"><td><button class="star" type="button" aria-pressed="' + (sfavs.has(p.id) ? 'true' : 'false') + '" aria-label="รายการโปรด">★</button></td>' +
-    '<td class="nm">' + esc(p.name) + '</td><td class="r num">' + (p.age == null ? '-' : p.age) + '</td><td>' + esc(p.jobTH) + '</td><td class="cl">' + sclub(p) + '</td><td>' + esc(p.natName) + '</td>' +
-    '<td class="r num">' + p.ca + '</td><td class="r num">' + p.pa + '</td><td class="r num"><span class="sc' + (!big && p.score >= 16 ? ' hi' : '') + '">' + p.score + '</span></td>' +
-    '<td class="r num">' + (p.wage ? '£' + p.wage.toLocaleString() : '-') + '</td><td class="r num">' + (p.clubId == null ? '-' : shortDate(p.end)) + '</td></tr>').join('');
+  $('srows').innerHTML = sview.slice(0, sshown).map(p => '<tr data-id="' + p.id + '"><td class="c-star"><button class="star" type="button" aria-pressed="' + (sfavs.has(p.id) ? 'true' : 'false') + '" aria-label="รายการโปรด">★</button></td>' +
+    '<td class="nm c-name">' + esc(p.name) + '</td><td class="r num c-age">' + (p.age == null ? '-' : p.age) + '</td><td class="c-pos">' + esc(p.jobTH) + '</td><td class="cl c-club">' + sclub(p) + '</td><td class="c-nat">' + esc(p.natName) + '</td>' +
+    '<td class="r num c-ca">' + p.ca + '</td><td class="r num c-pa">' + p.pa + '</td><td class="r num c-sc"><span class="sc' + (!big && p.score >= 16 ? ' hi' : '') + '">' + p.score + '</span></td>' +
+    '<td class="r num c-wage">' + (p.wage ? '£' + p.wage.toLocaleString() : '-') + '</td><td class="r num c-end">' + (p.clubId == null ? '-' : shortDate(p.end)) + '</td><td class="brk b1"></td><td class="brk b2"></td></tr>').join('');
   $('sempty').hidden = sview.length > 0;
   $('sempty').textContent = staff.length ? 'ไม่พบสตาฟตามเงื่อนไขนี้ ลองลดตัวกรองลง' : 'ยังไม่มีข้อมูลสตาฟ กด โหลดไฟล์เซฟ ด้านบนก่อน ข้อมูลตัวอย่างมีเฉพาะนักเตะ';
   $('smore').hidden = sview.length <= sshown;
@@ -2150,6 +2182,7 @@ function status(html, err){ const s = $('status'); s.hidden = !html; s.className
 $('file').addEventListener('change', async e => {
   const file = e.target.files && e.target.files[0]; if (!file) return;
   $('intro').hidden = true;
+  gcEvent('save-chosen', 'Save file chosen');
   const busy = pct => status('<div class="busy"><span class="spin"></span><span>กำลังอ่าน ' + esc(file.name) + ' ' + pct + '%</span></div>');
   busy(0);
   try {
@@ -2165,6 +2198,7 @@ $('file').addEventListener('change', async e => {
     status((m === 'NO_GZIP' ? '<h2>หน้านี้โหลดไม่ครบ</h2>ส่วนที่ใช้คลายไฟล์เซฟไม่ทำงาน ลองปิดแล้วเปิดไฟล์ Boss Scout ใหม่'
       : m === 'BAD_FILE' || m === 'CUT_SHORT' || m === 'EMPTY' || /invalid|unexpected/i.test(m) ? '<h2>อ่านไฟล์นี้ไม่ได้</h2>ไฟล์ <b>' + esc(file.name) + '</b> ไม่ใช่ไฟล์เซฟของ Boss 01/02 หรือไฟล์ไม่สมบูรณ์ ให้เลือกไฟล์ที่ลงท้ายด้วย <code>.boss0102</code>'
       : '<h2>โหลดเซฟไม่สำเร็จ</h2>เครื่องอ่านไฟล์ <b>' + esc(file.name) + '</b> ไม่จบ อาจเป็นเพราะหน่วยความจำไม่พอ ลองปิดแอปอื่นแล้วโหลดอีกครั้ง') + detail, true);
+    gcEvent('save-failed', 'Save failed to load');
     if (isSample) $('intro').hidden = false;
   }
   e.target.value = '';
@@ -2178,7 +2212,7 @@ $('man').addEventListener('click', e => { const a = e.target.closest('.mtoc a');
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('man').hidden) manOpen(false); });
 
 // ---- language (Thai is the source text; English is applied on top of the rendered page) ----
-const EN = {"ยังไม่มีข้อมูลสตาฟ กด โหลดไฟล์เซฟ ด้านบนก่อน ข้อมูลตัวอย่างมีเฉพาะนักเตะ": "No staff data yet. Tap Load save at the top first. The sample data has players only", "ไม่ใช่ไฟล์เซฟของ Boss 01/02 หรือไฟล์ไม่สมบูรณ์ ให้เลือกไฟล์ที่ลงท้ายด้วย": "is not a Boss 01/02 save, or it is incomplete. Choose a file ending in", "ไฟล์ถูกอ่านในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ใด และหน้านี้ไม่แก้ไขเซฟ": "The file is read on this device only. It is not sent anywhere, and this page never changes the save", "ข้อมูลที่เห็นตอนนี้เป็นตัวอย่าง (ทีม Man Utd วันที่ 11 ก.ค. 2026)": "This is sample data (Man Utd squad on 11 Jul 2026)", "ส่วนที่ใช้คลายไฟล์เซฟไม่ทำงาน ลองปิดแล้วเปิดไฟล์ Boss Scout ใหม่": "The part that unpacks save files did not start. Close Boss Scout and open it again", "ไม่จบ อาจเป็นเพราะหน่วยความจำไม่พอ ลองปิดแอปอื่นแล้วโหลดอีกครั้ง": "could not be read to the end. The device may be short of memory. Close other apps and load it again", "ยังไม่ได้โหลดเซฟ กำลังแสดงข้อมูลตัวอย่าง": "No save loaded. Showing sample data", "แล้วเปิดโฟลเดอร์ของ Boss 01/02 เลือกไฟล์": "then open the Boss 01/02 folder and pick the", "ไม่พบนักเตะตามเงื่อนไขนี้ ลองลดตัวกรองลง": "No players match these filters. Try removing some", "คะแนนตามตำแหน่ง (เฉลี่ยค่าหลัก เต็ม 20)": "Position scores (average of key attributes, out of 20)", "ไม่พบสตาฟตามเงื่อนไขนี้ ลองลดตัวกรองลง": "No staff match these filters. Try removing some", "ดาวรุ่ง (อายุไม่เกิน 21, PA 150+)": "Prospects (age 21 or under, PA 150+)", "ค่าเหนื่อยไม่เกิน (£K/สัปดาห์)": "Max wage (£K/week)", "คัดลอก CSV แล้ว นำไปวางได้เลย": "CSV copied. Paste it where you need it", "คะแนนตำแหน่งที่ใช้จัดอันดับ": "Score used for ranking", "เซฟเกมใน Boss 01/02 ตามปกติ": "Save your game in Boss 01/02 as usual", "ความสามารถ (CA/PA) ขั้นต่ำ": "Minimum ability (CA/PA)", "ค่าจ้างไม่เกิน (£/สัปดาห์)": "Max wage (£/week)", "ผู้เล่นควบผู้ช่วยผู้จัดการ": "Player-assistant manager", "รายละเอียดสำหรับแจ้งปัญหา:": "Details for reporting:", "เช่น Baleba หรือ Brighton": "e.g. Baleba or Brighton", "เช่น Holland หรือ Arsenal": "e.g. Holland or Arsenal", "ค้นหาชื่อนักเตะหรือสโมสร": "Search player or club", "วิธีโหลดเซฟล่าสุดของคุณ:": "How to load your latest save:", "ค้นหาชื่อสตาฟหรือสโมสร": "Search staff or club", "ผู้เล่นควบผู้จัดการทีม": "Player-manager", "การประเมินความสามารถ": "Judging Ability", "การโค้ชผู้รักษาประตู": "Coaching Goalkeepers", "+ กรองตามค่าของสตาฟ": "+ Filter by staff attribute", "คะแนนตำแหน่งขั้นต่ำ": "Minimum position score", "ผู้ช่วยผู้จัดการทีม": "Assistant manager", "ว่างงาน ไม่มีสังกัด": "Unemployed", "แสดงเพิ่มอีก 100 คน": "Show 100 more", "การโค้ชผู้เล่นสนาม": "Coaching Outfield Players", "การให้อิสระผู้เล่น": "Free Roles", "ความฟิตโดยธรรมชาติ": "Natural Fitness", "ค่าที่ใช้จัดอันดับ": "Rank by", "ค่าเหนื่อย/สัปดาห์": "Wage/week", "มูลค่าไม่เกิน (£M)": "Max value (£M)", "การกระตุ้นผู้เล่น": "Motivating", "การประเมินศักยภาพ": "Judging Potential", "ความคิดสร้างสรรค์": "Creativity", "ผู้อำนวยการฟุตบอล": "Director of football", "ผู้เล่นควบงานสตาฟ": "Player with a staff role", "หน้านี้โหลดไม่ครบ": "The page did not load fully", "หมดภายใน 18 เดือน": "Ends within 18 months", "อ่านไฟล์นี้ไม่ได้": "This file cannot be read", "เพิ่มในรายการโปรด": "Add to shortlist", "+ กรองตามค่าพลัง": "+ Filter by attribute", "CA ความสามารถรวม": "CA overall ability", "GK ผู้รักษาประตู": "GK Goalkeeper", "กรรมการผู้จัดการ": "Managing director", "ความเป็นมืออาชีพ": "Professionalism", "ด้านบน แล้วเลือก": "at the top, then choose", "รายละเอียดนักเตะ": "Player details", "สถิติลีกย้อนหลัง": "League history", "หมดภายใน 6 เดือน": "Ends within 6 months", "โหลดเซฟไม่สำเร็จ": "The save could not be loaded", "ความสามารถในงาน": "Job skills", "ค่าจ้าง/สัปดาห์": "Wage/week", "ที่วันที่ล่าสุด": "file with the latest date", "ผู้จัดการทั่วไป": "General manager", "สัญญาหมดใน 1 ปี": "Contract ends within 1 year", "ส่งออกไม่สำเร็จ": "Export failed", "เครื่องอ่านไฟล์": "The file", "การรับแรงกดดัน": "Pressure", "การเล่นเป็นทีม": "Teamwork", "ความทะเยอทะยาน": "Ambition", "บุคลิกและจิตใจ": "Personality", "ผู้เล่นควบโค้ช": "Player-coach", "แนวทางการทำทีม": "Team style", "การดักล้ำหน้า": "Offside Trap", "การยืนตำแหน่ง": "Positioning", "การเล่นบอลตรง": "Directness", "การเล่นเกมรุก": "Attacking", "การโค้ชเทคนิค": "Coaching Technique", "การใช้ดาวรุ่ง": "Working with Youngsters", "ความเป็นผู้นำ": "Influence", "ความแข็งแกร่ง": "Strength", "ซ่อนทีมของฉัน": "Hide my club", "ทุกตำแหน่งงาน": "All jobs", "นักเตะทั้งหมด": "All players", "ประเภทบุคลากร": "Players or staff", "ผู้รักษาประตู": "Goalkeeping", "หมดภายใน 1 ปี": "Ends within 1 year", "CB เซ็นเตอร์": "CB Centre-back", "การคุมอารมณ์": "Temperament", "การเลี้ยงบอล": "Dribbling", "การเล่นสกปรก": "Dirtiness", "ขึ้นบัญชีขาย": "Transfer listed", "ความคล่องตัว": "Agility", "ความมุ่งมั่น": "Determination", "ความสม่ำเสมอ": "Consistency", "ความหลากหลาย": "Versatility", "ดวลตัวต่อตัว": "One on Ones", "น้ำใจนักกีฬา": "Sportsmanship", "ผู้จัดการทีม": "Manager", "ระเบียบวินัย": "Discipline", "รายการโปรด (": "Shortlist (", "เลือกค่าพลัง": "Choose attribute", "CA ปัจจุบัน": "Current ability (CA)", "กายภาพบำบัด": "Physiotherapy", "การตัดสินใจ": "Decisions", "การบริหารคน": "Man Management", "การประกบตัว": "Marking", "การเข้าสกัด": "Tackling", "การเพรสซิ่ง": "Pressing", "ค่าฉีกสัญญา": "Release clause", "จิตใจในสนาม": "Mental", "ตัวกรองสตาฟ": "Staff filters", "บาดเจ็บง่าย": "Injury Proneness", "ประธานสโมสร": "Chairman", "ล้างตัวกรอง": "Clear filters", "สตาฟทั้งหมด": "All staff", "โหลดไฟล์เซฟ": "Load save", "ไม่มีสังกัด": "Free agent", "AM กลางรุก": "AM Attacking midfielder", "AMC ตัวรุก": "AMC Attacking midfielder", "DM กลางรับ": "DM Defensive midfielder", "MC กองกลาง": "MC Central midfielder", "PA ขั้นต่ำ": "Minimum PA", "PA ศักยภาพ": "Potential ability (PA)", "ST กองหน้า": "ST Striker", "WB วิงแบ็ก": "WB Wing-back", "การจบสกอร์": "Finishing", "การจ่ายบอล": "Passing", "การทุ่มบอล": "Throw-ins", "การปรับตัว": "Adaptability", "การอ่านเกม": "Anticipation", "การเปิดบอล": "Crossing", "การแทรกแซง": "Interference", "ค่าของสตาฟ": "Staff attribute", "ค่าขั้นต่ำ": "Minimum value", "ค่าเหนื่อย": "Wage", "งานทีมชาติ": "National team job", "ตำแหน่งงาน": "Job", "ทุกตำแหน่ง": "All positions", "ทุกสัญชาติ": "All nationalities", "บันทึกแล้ว": "Saved", "ฝ่ายบริหาร": "Boardroom", "รายการโปรด": "Shortlist", "ลบเงื่อนไข": "Remove condition", "ลูกตั้งเตะ": "Set Pieces", "สถานะสัญญา": "Contract status", "ส่งออก CSV": "Export CSV", "อายุสูงสุด": "Maximum age", "D กองหลัง": "D Defender", "M กองกลาง": "M Midfielder", "การกระโดด": "Jumping", "การทรงตัว": "Balance", "การยิงไกล": "Long Shots", "การรับบอล": "Handling", "การหาช่อง": "Off the Ball", "ความดุดัน": "Aggression", "ความภักดี": "Loyalty", "ชื่อเสียง": "Reputation", "นักกายภาพ": "Physio", "ปฏิกิริยา": "Reflexes", "ยิงจุดโทษ": "Penalties", "อย่างน้อย": "at least", "อัตราเร่ง": "Acceleration", "เช่น 15.5": "e.g. 15.5", "เช่น 3000": "e.g. 3000", "เลือกไฟล์": "Choose File", "แมตช์ใหญ่": "Big Matches", "การโหม่ง": "Heading", "ความกล้า": "Bravery", "ความขยัน": "Work Rate", "ความอดทน": "Patience", "ความเร็ว": "Pace", "ทรัพยากร": "Resources", "หมดสัญญา": "Contract ends", "เท้าซ้าย": "Left Foot", "เลือกค่า": "Choose attribute", "FB แบ็ก": "FB Full-back", "ความอึด": "Stamina", "ค่าจ้าง": "Wage", "ค่าซ่อน": "Hidden", "ค่าพลัง": "Attribute", "ตัวกรอง": "Filters", "ตำแหน่ง": "Position", "ทั้งหมด": "All", "ทีมชาติ": "National team", "ทุกฝั่ง": "Any side", "บาดเจ็บ": "Injured", "ร่างกาย": "Physical", "ว่างงาน": "Unemployed", "สัญชาติ": "Nationality", "เช่น 10": "e.g. 10", "เช่น 50": "e.g. 50", "เท้าขวา": "Right Foot", "แท็กติก": "Tactics", "คู่มือ": "Guide", "ต่ำสุด": "Min", "ธุรกิจ": "Business", "นักเตะ": "Players", "มูลค่า": "Value", "ยืมตัว": "On loan", "ฤดูกาล": "Season", "สูงสุด": "Max", "เตะมุม": "Corners", "เทคนิค": "Technique", "แมวมอง": "Scout", "คะแนน": "Score", "ประตู": "Goals", "สถานะ": "Status", "สัญญา": "Contract", "สโมสร": "Club", "ไม่มี": "None", "กลาง": "Centre", "ชื่อ": "Name", "ซ้าย": "Left", "ปกติ": "Normal", "ฝั่ง": "Side", "ลีลา": "Flair", "สตาฟ": "Staff", "อายุ": "Age", "เข้า": "Go to", "เจ็บ": "Inj", "โค้ช": "Coach", "ไฟล์": "The file", "ขวา": "Right", "ค่า": "Value", "นัด": "Apps", "ปิด": "Close", "กด": "Tap", "ลบ": "Remove", "คู่มือการใช้ Boss Scout": "Boss Scout guide", "ปิดคู่มือ": "Close guide", "สารบัญ": "Contents"};
+const EN = {"ยังไม่มีข้อมูลสตาฟ กด โหลดไฟล์เซฟ ด้านบนก่อน ข้อมูลตัวอย่างมีเฉพาะนักเตะ": "No staff data yet. Tap Load save at the top first. The sample data has players only", "ไม่ใช่ไฟล์เซฟของ Boss 01/02 หรือไฟล์ไม่สมบูรณ์ ให้เลือกไฟล์ที่ลงท้ายด้วย": "is not a Boss 01/02 save, or it is incomplete. Choose a file ending in", "ไฟล์ถูกอ่านในเครื่องนี้เท่านั้น ไม่ถูกส่งไปที่ใด และหน้านี้ไม่แก้ไขเซฟ": "The file is read on this device only. It is not sent anywhere, and this page never changes the save", "ข้อมูลที่เห็นตอนนี้เป็นตัวอย่าง (ทีม Man Utd วันที่ 11 ก.ค. 2026)": "This is sample data (Man Utd squad on 11 Jul 2026)", "ส่วนที่ใช้คลายไฟล์เซฟไม่ทำงาน ลองปิดแล้วเปิดไฟล์ Boss Scout ใหม่": "The part that unpacks save files did not start. Close Boss Scout and open it again", "ไม่จบ อาจเป็นเพราะหน่วยความจำไม่พอ ลองปิดแอปอื่นแล้วโหลดอีกครั้ง": "could not be read to the end. The device may be short of memory. Close other apps and load it again", "ยังไม่ได้โหลดเซฟ กำลังแสดงข้อมูลตัวอย่าง": "No save loaded. Showing sample data", "แล้วเปิดโฟลเดอร์ของ Boss 01/02 เลือกไฟล์": "then open the Boss 01/02 folder and pick the", "ไม่พบนักเตะตามเงื่อนไขนี้ ลองลดตัวกรองลง": "No players match these filters. Try removing some", "คะแนนตามตำแหน่ง (เฉลี่ยค่าหลัก เต็ม 20)": "Position scores (average of key attributes, out of 20)", "ไม่พบสตาฟตามเงื่อนไขนี้ ลองลดตัวกรองลง": "No staff match these filters. Try removing some", "ดาวรุ่ง (อายุไม่เกิน 21, PA 150+)": "Prospects (age 21 or under, PA 150+)", "ค่าเหนื่อยไม่เกิน (£K/สัปดาห์)": "Max wage (£K/week)", "คัดลอก CSV แล้ว นำไปวางได้เลย": "CSV copied. Paste it where you need it", "คะแนนตำแหน่งที่ใช้จัดอันดับ": "Score used for ranking", "เซฟเกมใน Boss 01/02 ตามปกติ": "Save your game in Boss 01/02 as usual", "ความสามารถ (CA/PA) ขั้นต่ำ": "Minimum ability (CA/PA)", "ค่าจ้างไม่เกิน (£/สัปดาห์)": "Max wage (£/week)", "ผู้เล่นควบผู้ช่วยผู้จัดการ": "Player-assistant manager", "รายละเอียดสำหรับแจ้งปัญหา:": "Details for reporting:", "เช่น Baleba หรือ Brighton": "e.g. Baleba or Brighton", "เช่น Holland หรือ Arsenal": "e.g. Holland or Arsenal", "ค้นหาชื่อนักเตะหรือสโมสร": "Search player or club", "วิธีโหลดเซฟล่าสุดของคุณ:": "How to load your latest save:", "ค้นหาชื่อสตาฟหรือสโมสร": "Search staff or club", "ผู้เล่นควบผู้จัดการทีม": "Player-manager", "การประเมินความสามารถ": "Judging Ability", "การโค้ชผู้รักษาประตู": "Coaching Goalkeepers", "+ กรองตามค่าของสตาฟ": "+ Filter by staff attribute", "คะแนนตำแหน่งขั้นต่ำ": "Minimum position score", "ผู้ช่วยผู้จัดการทีม": "Assistant manager", "ว่างงาน ไม่มีสังกัด": "Unemployed", "แสดงเพิ่มอีก 100 คน": "Show 100 more", "การโค้ชผู้เล่นสนาม": "Coaching Outfield Players", "การให้อิสระผู้เล่น": "Free Roles", "ความฟิตโดยธรรมชาติ": "Natural Fitness", "ค่าที่ใช้จัดอันดับ": "Rank by", "ค่าเหนื่อย/สัปดาห์": "Wage/week", "มูลค่าไม่เกิน (£M)": "Max value (£M)", "การกระตุ้นผู้เล่น": "Motivating", "การประเมินศักยภาพ": "Judging Potential", "ความคิดสร้างสรรค์": "Creativity", "ผู้อำนวยการฟุตบอล": "Director of football", "ผู้เล่นควบงานสตาฟ": "Player with a staff role", "หน้านี้โหลดไม่ครบ": "The page did not load fully", "หมดภายใน 18 เดือน": "Ends within 18 months", "อ่านไฟล์นี้ไม่ได้": "This file cannot be read", "เพิ่มในรายการโปรด": "Add to shortlist", "+ กรองตามค่าพลัง": "+ Filter by attribute", "CA ความสามารถรวม": "CA overall ability", "GK ผู้รักษาประตู": "GK Goalkeeper", "กรรมการผู้จัดการ": "Managing director", "ความเป็นมืออาชีพ": "Professionalism", "ด้านบน แล้วเลือก": "at the top, then choose", "รายละเอียดนักเตะ": "Player details", "สถิติลีกย้อนหลัง": "League history", "หมดภายใน 6 เดือน": "Ends within 6 months", "โหลดเซฟไม่สำเร็จ": "The save could not be loaded", "ความสามารถในงาน": "Job skills", "ค่าจ้าง/สัปดาห์": "Wage/week", "ที่วันที่ล่าสุด": "file with the latest date", "ผู้จัดการทั่วไป": "General manager", "สัญญาหมดใน 1 ปี": "Contract ends within 1 year", "ส่งออกไม่สำเร็จ": "Export failed", "เครื่องอ่านไฟล์": "The file", "การรับแรงกดดัน": "Pressure", "การเล่นเป็นทีม": "Teamwork", "ความทะเยอทะยาน": "Ambition", "บุคลิกและจิตใจ": "Personality", "ผู้เล่นควบโค้ช": "Player-coach", "แนวทางการทำทีม": "Team style", "การดักล้ำหน้า": "Offside Trap", "การยืนตำแหน่ง": "Positioning", "การเล่นบอลตรง": "Directness", "การเล่นเกมรุก": "Attacking", "การโค้ชเทคนิค": "Coaching Technique", "การใช้ดาวรุ่ง": "Working with Youngsters", "ความเป็นผู้นำ": "Influence", "ความแข็งแกร่ง": "Strength", "ซ่อนทีมของฉัน": "Hide my club", "ทุกตำแหน่งงาน": "All jobs", "นักเตะทั้งหมด": "All players", "ประเภทบุคลากร": "Players or staff", "ผู้รักษาประตู": "Goalkeeping", "หมดภายใน 1 ปี": "Ends within 1 year", "CB เซ็นเตอร์": "CB Centre-back", "การคุมอารมณ์": "Temperament", "การเลี้ยงบอล": "Dribbling", "การเล่นสกปรก": "Dirtiness", "ขึ้นบัญชีขาย": "Transfer listed", "ความคล่องตัว": "Agility", "ความมุ่งมั่น": "Determination", "ความสม่ำเสมอ": "Consistency", "ความหลากหลาย": "Versatility", "ดวลตัวต่อตัว": "One on Ones", "น้ำใจนักกีฬา": "Sportsmanship", "ผู้จัดการทีม": "Manager", "ระเบียบวินัย": "Discipline", "รายการโปรด (": "Shortlist (", "เลือกค่าพลัง": "Choose attribute", "CA ปัจจุบัน": "Current ability (CA)", "กายภาพบำบัด": "Physiotherapy", "การตัดสินใจ": "Decisions", "การบริหารคน": "Man Management", "การประกบตัว": "Marking", "การเข้าสกัด": "Tackling", "การเพรสซิ่ง": "Pressing", "ค่าฉีกสัญญา": "Release clause", "จิตใจในสนาม": "Mental", "ตัวกรองสตาฟ": "Staff filters", "บาดเจ็บง่าย": "Injury Proneness", "ประธานสโมสร": "Chairman", "ล้างตัวกรอง": "Clear filters", "สตาฟทั้งหมด": "All staff", "โหลดไฟล์เซฟ": "Load save", "ไม่มีสังกัด": "Free agent", "AM กลางรุก": "AM Attacking midfielder", "AMC ตัวรุก": "AMC Attacking midfielder", "DM กลางรับ": "DM Defensive midfielder", "MC กองกลาง": "MC Central midfielder", "PA ขั้นต่ำ": "Minimum PA", "PA ศักยภาพ": "Potential ability (PA)", "ST กองหน้า": "ST Striker", "WB วิงแบ็ก": "WB Wing-back", "การจบสกอร์": "Finishing", "การจ่ายบอล": "Passing", "การทุ่มบอล": "Throw-ins", "การปรับตัว": "Adaptability", "การอ่านเกม": "Anticipation", "การเปิดบอล": "Crossing", "การแทรกแซง": "Interference", "ค่าของสตาฟ": "Staff attribute", "ค่าขั้นต่ำ": "Minimum value", "ค่าเหนื่อย": "Wage", "งานทีมชาติ": "National team job", "ตำแหน่งงาน": "Job", "ทุกตำแหน่ง": "All positions", "ทุกสัญชาติ": "All nationalities", "บันทึกแล้ว": "Saved", "ฝ่ายบริหาร": "Boardroom", "รายการโปรด": "Shortlist", "ลบเงื่อนไข": "Remove condition", "ลูกตั้งเตะ": "Set Pieces", "สถานะสัญญา": "Contract status", "ส่งออก CSV": "Export CSV", "อายุสูงสุด": "Maximum age", "D กองหลัง": "D Defender", "M กองกลาง": "M Midfielder", "การกระโดด": "Jumping", "การทรงตัว": "Balance", "การยิงไกล": "Long Shots", "การรับบอล": "Handling", "การหาช่อง": "Off the Ball", "ความดุดัน": "Aggression", "ความภักดี": "Loyalty", "ชื่อเสียง": "Reputation", "นักกายภาพ": "Physio", "ปฏิกิริยา": "Reflexes", "ยิงจุดโทษ": "Penalties", "อย่างน้อย": "at least", "อัตราเร่ง": "Acceleration", "เช่น 15.5": "e.g. 15.5", "เช่น 3000": "e.g. 3000", "เลือกไฟล์": "Choose File", "แมตช์ใหญ่": "Big Matches", "การโหม่ง": "Heading", "ความกล้า": "Bravery", "ความขยัน": "Work Rate", "ความอดทน": "Patience", "ความเร็ว": "Pace", "ทรัพยากร": "Resources", "หมดสัญญา": "Contract ends", "เท้าซ้าย": "Left Foot", "เลือกค่า": "Choose attribute", "FB แบ็ก": "FB Full-back", "ความอึด": "Stamina", "ค่าจ้าง": "Wage", "ค่าซ่อน": "Hidden", "ค่าพลัง": "Attribute", "ตัวกรอง": "Filters", "ตำแหน่ง": "Position", "ทั้งหมด": "All", "ทีมชาติ": "National team", "ทุกฝั่ง": "Any side", "บาดเจ็บ": "Injured", "ร่างกาย": "Physical", "ว่างงาน": "Unemployed", "สัญชาติ": "Nationality", "เช่น 10": "e.g. 10", "เช่น 50": "e.g. 50", "เท้าขวา": "Right Foot", "แท็กติก": "Tactics", "คู่มือ": "Guide", "ต่ำสุด": "Min", "ธุรกิจ": "Business", "นักเตะ": "Players", "มูลค่า": "Value", "ยืมตัว": "On loan", "ฤดูกาล": "Season", "สูงสุด": "Max", "เตะมุม": "Corners", "เทคนิค": "Technique", "แมวมอง": "Scout", "คะแนน": "Score", "ประตู": "Goals", "สถานะ": "Status", "สัญญา": "Contract", "สโมสร": "Club", "ไม่มี": "None", "กลาง": "Centre", "ชื่อ": "Name", "ซ้าย": "Left", "ปกติ": "Normal", "ฝั่ง": "Side", "ลีลา": "Flair", "สตาฟ": "Staff", "อายุ": "Age", "เข้า": "Go to", "เจ็บ": "Inj", "โค้ช": "Coach", "ไฟล์": "The file", "ขวา": "Right", "ค่า": "Value", "นัด": "Apps", "ปิด": "Close", "กด": "Tap", "ลบ": "Remove", "คู่มือการใช้ Boss Scout": "Boss Scout guide", "ปิดคู่มือ": "Close guide", "สารบัญ": "Contents", "เรียงตาม": "Sort by", "คะแนนตำแหน่ง มากไปน้อย": "Position score, high to low", "CA มากไปน้อย": "CA, high to low", "PA มากไปน้อย": "PA, high to low", "อายุ น้อยไปมาก": "Age, youngest first", "มูลค่า มากไปน้อย": "Value, high to low", "มูลค่า น้อยไปมาก": "Value, low to high", "ค่าเหนื่อย น้อยไปมาก": "Wage, low to high", "สัญญาหมดเร็วสุดก่อน": "Contract ending soonest", "ชื่อ ก-ฮ": "Name, A to Z", "ค่าที่ใช้จัดอันดับ มากไปน้อย": "Ranking value, high to low", "ค่าจ้าง น้อยไปมาก": "Wage, low to high", "เปิดแอปจัดการไฟล์ หาโฟลเดอร์ของ Boss 01/02 แล้วเลือกไฟล์": "Open your file manager, find the Boss 01/02 folder and pick the", "ที่วันที่ล่าสุด ถ้าหาไม่เจอ ให้ค้นหาคำว่า boss0102": "file with the latest date. If you cannot find it, search for boss0102", "ใช้ไฟล์": "Use the", "ที่คัดลอกมาจากเครื่องที่เล่นเกม": "file copied from the device you play on", "เปิดในเบราว์เซอร์หลักจะใช้ได้ดีกว่า": "This works better in your main browser", "คุณกำลังเปิดหน้านี้ในเบราว์เซอร์ของแอป เช่น Facebook หรือ LINE ซึ่งอาจเลือกไฟล์เซฟไม่ได้ ถ้าโหลดเซฟไม่ได้ ให้กดปุ่มเมนู (⋯ หรือ ⋮) แล้วเลือกเปิดใน Safari หรือ Chrome": "You opened this page inside an app's browser, such as Facebook or LINE, which may not let you choose a save file. If the save will not load, tap the menu button (⋯ or ⋮) and choose Open in Safari or Open in Chrome"};
 const EN_KEYS = Object.keys(EN).sort((a, b) => b.length - a.length);
 const MON_EN = {'ม.ค.':'Jan','ก.พ.':'Feb','มี.ค.':'Mar','เม.ย.':'Apr','พ.ค.':'May','มิ.ย.':'Jun','ก.ค.':'Jul','ส.ค.':'Aug','ก.ย.':'Sep','ต.ค.':'Oct','พ.ย.':'Nov','ธ.ค.':'Dec'};
 const THAI = /[\u0E00-\u0E7F]/;
@@ -2235,6 +2269,24 @@ function setLang(l){
 $('langBtn').onclick = () => { setLang(lang === 'en' ? 'th' : 'en'); if (lang === 'en') gcEvent('lang-en', 'Switched to English'); };
 
 function gcEvent(name, title){ try { if (self.goatcounter && self.goatcounter.count) self.goatcounter.count({path: name, title: title, event: true}); } catch (e) {} }
+
+// phone layout: the column headings are hidden there, so sorting goes through these two selects
+function msortSync(){ const a = st.sort.k + ':' + st.sort.dir, b = ss.sort.k + ':' + ss.sort.dir;
+  if ([...$('msortP').options].some(o => o.value === a)) $('msortP').value = a; if ([...$('msortS').options].some(o => o.value === b)) $('msortS').value = b; }
+$('msortP').addEventListener('change', e => { const v = e.target.value.split(':'); st.sort = {k: v[0], dir: +v[1]}; apply(); });
+$('msortS').addEventListener('change', e => { const v = e.target.value.split(':'); ss.sort = {k: v[0], dir: +v[1]}; sapply(); });
+
+// which device is this: used for the "where is my save" step and the in-app browser warning
+const UA = navigator.userAgent || '';
+const DEVICE = /iPhone|iPod/.test(UA) ? 'iphone' : (/iPad/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1)) ? 'ipad' : /Android/.test(UA) ? 'android' : 'desktop';
+const WHERE = {
+  ipad: 'เข้า <b>On My iPad</b> แล้วเปิดโฟลเดอร์ของ Boss 01/02 เลือกไฟล์ <code>.boss0102</code> ที่วันที่ล่าสุด',
+  iphone: 'เข้า <b>On My iPhone</b> แล้วเปิดโฟลเดอร์ของ Boss 01/02 เลือกไฟล์ <code>.boss0102</code> ที่วันที่ล่าสุด',
+  android: 'เปิดแอปจัดการไฟล์ หาโฟลเดอร์ของ Boss 01/02 แล้วเลือกไฟล์ <code>.boss0102</code> ที่วันที่ล่าสุด ถ้าหาไม่เจอ ให้ค้นหาคำว่า boss0102',
+  desktop: 'ใช้ไฟล์ <code>.boss0102</code> ที่คัดลอกมาจากเครื่องที่เล่นเกม'
+};
+$('where').innerHTML = WHERE[DEVICE];
+if (/FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok/i.test(UA)) $('inapp').hidden = false;
 
 // keep filters across a page update
 function snap(){ try { const h = self.claude && self.claude.hot; if (h && h.snapshot) h.snapshot(() => ({f: st.f, presets: st.presets, attrs: st.attrs, sort: st.sort, fav: st.fav, mode: mode, ss: ss})); } catch (e) {} }

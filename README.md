@@ -157,7 +157,7 @@ Boss Scout อ่านไฟล์เซฟของเกม Boss 01/02 แล
 - ไฟล์เซฟถูกอ่านในเบราว์เซอร์บนเครื่องของคุณเท่านั้น ไม่ถูกอัปโหลดหรือส่งไปที่ใด
 - เครื่องมือนี้อ่านอย่างเดียว ไม่แก้ไขไฟล์เซฟ
 - รายการโปรดเก็บอยู่ในเบราว์เซอร์ของคุณ ไม่ตามไปเครื่องอื่น
-- ไม่มีการสมัครสมาชิก หน้าเว็บนับจำนวนผู้เข้าชมและจำนวนครั้งที่โหลดเซฟแบบไม่ระบุตัวตนด้วย [GoatCounter](https://www.goatcounter.com/) โดยไม่ใช้คุกกี้ เนื้อหาในไฟล์เซฟไม่ถูกนับหรือส่งออกไป
+- ไม่มีการสมัครสมาชิก หน้าเว็บนับจำนวนผู้เข้าชมและการใช้งานพื้นฐาน (เลือกไฟล์เซฟ โหลดสำเร็จหรือไม่สำเร็จ เปิดคู่มือ เปลี่ยนภาษา) แบบไม่ระบุตัวตนด้วย [GoatCounter](https://www.goatcounter.com/) โดยไม่ใช้คุกกี้ เนื้อหาในไฟล์เซฟไม่ถูกนับหรือส่งออกไป
 
 <a name="th-compat"></a>
 
@@ -167,8 +167,8 @@ Boss Scout อ่านไฟล์เซฟของเกม Boss 01/02 แล
 | --- | --- |
 | iPad (Safari) | ทดสอบแล้ว |
 | คอมพิวเตอร์ (Chrome) | ทดสอบแล้ว |
-| iPhone | ใช้ได้ แต่ยังไม่ได้ทดสอบจริง หน้าจอแคบต้องเลื่อนตารางซ้ายขวา |
-| Android | ยังไม่ได้ทดสอบ |
+| iPhone | มีหน้าจอแบบมือถือ ยังไม่ได้ทดสอบบนเครื่องจริง |
+| Android (Chrome) | มีหน้าจอแบบมือถือ ยังไม่ได้ทดสอบบนเครื่องจริง ตำแหน่งไฟล์เซฟขึ้นกับเกม |
 | เกมเวอร์ชัน 0.1.19 และ 0.1.20 | ทดสอบแล้ว |
 | ฐานข้อมูลปี 2026 | ทดสอบแล้ว |
 | ฐานข้อมูลอื่น เช่น 2001/02 | ยังไม่ได้ทดสอบ |
@@ -361,7 +361,7 @@ Tap **Staff** under the top bar and choose a job. The table sorts by the main at
 - The save file is read in the browser on your own device. It is not uploaded or sent anywhere.
 - The tool is read-only. It never changes the save file.
 - The shortlist is stored in your browser and does not follow you to other devices.
-- There is no sign-up. The page counts visits and save loads anonymously with [GoatCounter](https://www.goatcounter.com/), with no cookies. Nothing from inside your save file is counted or sent.
+- There is no sign-up. The page counts visits and basic usage (save chosen, loaded or failed, guide opened, language switched) anonymously with [GoatCounter](https://www.goatcounter.com/), with no cookies. Nothing from inside your save file is counted or sent.
 
 <a name="en-compat"></a>
 
@@ -371,8 +371,8 @@ Tap **Staff** under the top bar and choose a job. The table sorts by the main at
 | --- | --- |
 | iPad (Safari) | Tested |
 | Desktop (Chrome) | Tested |
-| iPhone | Should work, not yet tested on a real device. The table scrolls sideways on a narrow screen |
-| Android | Not tested |
+| iPhone | Has a phone layout. Not yet tested on a real device |
+| Android (Chrome) | Has a phone layout. Not yet tested on a real device. Where the save file lives depends on the game |
 | Game versions 0.1.19 and 0.1.20 | Tested |
 | 2026 database | Tested |
 | Other databases such as 2001/02 | Not tested |
